@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yem Teknolojileri Eğitim Portalı - Kapsamlı Ders Notları</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d5016;
+            --secondary: #c35817;
+            --accent: #f4a460;
+            --light-accent: #ffd699;
+            --background: #f5f7f0;
+            --text-dark: #1b2c1f;
+            --text-light: #4a6741;
+            --border-light: #d4ddc8;
+            --success: #2d7d4e;
+            --warning: #d4a574;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #4a7c2c 100%);
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            font-family: Georgia, serif;
+            letter-spacing: 1px;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        .nav-pills a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .nav-pills a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* MAIN LAYOUT */
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* SIDEBAR */
+        aside {
+            width: 280px;
+            background: white;
+            padding: 20px;
+            border-right: 3px solid var(--primary);
+            overflow-y: auto;
+            height: calc(100vh - 80px);
+        }
+
+        .sidebar-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 8px;
+        }
+
+        .sidebar-item {
+            display: block;
+            padding: 10px 12px;
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-bottom: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .sidebar-item:hover, .sidebar-item.active {
+            background: var(--primary);
+            color: white;
+            border-left: 4px solid var(--accent);
+            padding-left: 16px;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            height: calc(100vh - 80px);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            color: var(--primary);
+            font-size: 42px;
+            margin-bottom: 10px;
+            border-bottom: 4px solid var(--accent);
+            padding-bottom: 15px;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            color: var(--primary);
+            font-size: 28px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 20px;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: var(--text-dark);
+            font-size: 16px;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            background: rgba(212, 221, 200, 0.3);
+            padding: 10px;
+            border-left: 3px solid var(--light-accent);
+        }
+
+        p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--accent);
+        }
+
+        .card.important {
+            border-left: 5px solid var(--secondary);
+            background: rgba(195, 88, 23, 0.05);
+        }
+
+        .card.success {
+            border-left: 5px solid var(--success);
+            background: rgba(45, 125, 78, 0.05);
+        }
+
+        .accordion {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 15px 20px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--text-light) 100%);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(90deg, #3d6e1f 0%, #5d8760 100%);
+        }
+
+        .accordion-header.open {
+            background: var(--accent);
+        }
+
+        .accordion-icon {
+            font-size: 18px;
+            transition: transform 0.3s;
+        }
+
+        .accordion-header.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 20px;
+            background: rgba(255,255,255,0.8);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .accordion-content.open {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        tr:hover {
+            background: rgba(45, 80, 22, 0.05);
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(212, 221, 200, 0.4), rgba(244, 164, 96, 0.2));
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        .quote {
+            border-left: 4px solid var(--accent);
+            padding: 15px 20px;
+            background: rgba(244, 164, 96, 0.08);
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .grid-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--accent);
+        }
+
+        .grid-item h4 {
+            color: var(--primary);
+            background: transparent;
+            padding: 0;
+            border: none;
+            margin-top: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .badge-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .badge-accent {
+            background: var(--accent);
+            color: black;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(195, 88, 23, 0.1));
+            border: 2px solid var(--warning);
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(45, 125, 78, 0.1), rgba(212, 221, 200, 0.1));
+            border: 2px solid var(--success);
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .info-box::before {
+            content: "ℹ️ ";
+            font-weight: bold;
+            color: var(--success);
+        }
+
+        /* SCROLLBAR */
+        aside::-webkit-scrollbar,
+        main::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        aside::-webkit-scrollbar-track,
+        main::-webkit-scrollbar-track {
+            background: var(--background);
+        }
+
+        aside::-webkit-scrollbar-thumb,
+        main::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        aside::-webkit-scrollbar-thumb:hover,
+        main::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+                border-right: none;
+                border-bottom: 3px solid var(--primary);
+                height: auto;
+                max-height: 300px;
+            }
+
+            main {
+                height: auto;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div>
+                <div class="logo">🌾 YEM TEKNOLOJİLERİ</div>
+                <div class="logo-sub">Kapsamlı Ders Notları & Sınav Hazırlığı Portalı</div>
+            </div>
+            <div class="nav-pills">
+                <a href="#" onclick="scrollToTop()">↑ Başa Dön</a>
+                <a href="#" onclick="printPage()">🖨️ Yazdır</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside>
+            <div class="sidebar-title">📚 BÖLÜMLER</div>
+            <a class="sidebar-item active" onclick="showSection('intro')">Giriş & Temel Kavramlar</a>
+            <a class="sidebar-item" onclick="showSection('feed-sources')">Yem Kaynakları & Sınıflandırması</a>
+            <a class="sidebar-item" onclick="showSection('feed-quality')">Yem Kalitesi & Değerlendirmesi</a>
+            <a class="sidebar-item" onclick="showSection('processing')">Yem İşleme Teknikleri</a>
+            <a class="sidebar-item" onclick="showSection('additives')">Yem Katkı Maddeleri</a>
+            <a class="sidebar-item" onclick="showSection('silage')">Silaj Yapımı & Muhafazası</a>
+            <a class="sidebar-item" onclick="showSection('ruminant')">Ruminant Beslenme Metabolizması</a>
+            <a class="sidebar-item" onclick="showSection('formulation')">Yem Formülasyonu & Dengeleme</a>
+            <a class="sidebar-item" onclick="showSection('exam-tips')">Sınav İpuçları</a>
+        </aside>
+
+        <main>
+            <!-- GİRİŞ -->
+            <div id="intro" class="content-section active">
+                <h1>Yem Teknolojileri: Temel Kavramlar</h1>
+                <p class="subtitle">Hayvansal Üretimdeki Beslenme Yönetimi ve Yem Işlemlemesi</p>
+
+                <h2>1.1 Yem Teknolojileri Nedir?</h2>
+                <p>Yem teknolojileri, hayvan beslenme ihtiyaçlarını karşılayan yemların seçimi, işlenmesi, formülasyonu, depolanması ve hayvanlar tarafından optimal şekilde kullanılmasını sağlayan bilim ve sanatıdır. Bu disiplin veteriner hekimliği, hayvan bilimleri, kimya ve mühendislik alanlarını kapsar.</p>
+
+                <div class="card important">
+                    <h4>Yem Teknolojisinin Hedefleri</h4>
+                    <ul>
+                        <li><strong>Maksimum Performans:</strong> Hayvan tarafından en yüksek verimde faydalanılması</li>
+                        <li><strong>Ekonomiklik:</strong> Birim ürün başına en düşük yem maliyeti</li>
+                        <li><strong>Sağlık ve Güvenlik:</strong> Hayvan ve insan sağlığını korumak</li>
+                        <li><strong>Çevre Koruma:</strong> Atıkları minimize etme, sera gazı azaltma</li>
+                        <li><strong>Yem Kalitesi:</strong> Konsisten, güvenilir ürün sağlamak</li>
+                    </ul>
+                </div>
+
+                <h2>1.2 Yem Sınıflandırması</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sınıf</th>
+                            <th>Tanımı</th>
+                            <th>Örnekler</th>
+                            <th>Özellikleri</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Kaba Yemler</strong></td>
+                            <td>Yüksek selüloz içeriği, düşük sindirilebilirlik</td>
+                            <td>Saman, kuru ot, ot silajı, mısır silajı</td>
+                            <td>NDF >40%, ADF >20%, tüketim limitle</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Konsantre Yemler</strong></td>
+                            <td>Yüksek enerji/protein, düşük selüloz</td>
+                            <td>Tahıllar, yağlı tohumlar, hayvansal kaynak</td>
+                            <td>NDF <20%, ADF <10%, yüksek digestibilite</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bileşik Yemler</strong></td>
+                            <td>Belirli amaç için özel formülasyon</td>
+                            <td>Süt sığırı yemi, besi hayvanı yemi</td>
+                            <td>Dengeli protein/enerji, vitaminler/mineraller</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Yeşil Yemler</strong></td>
+                            <td>Taze bitki materyali</td>
+                            <td>Yonca, fiğ, mısır hasılı, buğday çimi</td>
+                            <td>Yüksek nem (%70+), vitaminler açısından zengin</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>1.3 Yem Bileşenleri ve Besin Maddeleri</h2>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>🌾 Karbonhidratlar</h4>
+                        <ul>
+                            <li><strong>Selüloz:</strong> Yapısal karbohidrat</li>
+                            <li><strong>Nişasta:</strong> Enerji kaynağı</li>
+                            <li><strong>Şeker:</strong> Hızlı enerji</li>
+                            <li><strong>Pektinler:</strong> Enterik enerji</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🥛 Proteinler</h4>
+                        <ul>
+                            <li><strong>RDP:</strong> Rumen parçalanabilir protein</li>
+                            <li><strong>RUP:</strong> By-pass protein</li>
+                            <li><strong>NPN:</strong> Azotça yüklü bileşikler</li>
+                            <li><strong>Esansiyel AA:</strong> Yaşamsal amino asitler</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🧈 Yağlar</h4>
+                        <ul>
+                            <li><strong>Doymamış:</strong> Linoleik, linolenik asit</li>
+                            <li><strong>Doymuş:</strong> Palmitik, stearik asit</li>
+                            <li><strong>Konjuge:</strong> CLA, diğer izomerler</li>
+                            <li><strong>Kolesterol:</strong> Sterol yapısı</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>⛏️ Mineraller</h4>
+                        <ul>
+                            <li><strong>Makro:</strong> Ca, P, K, Na, Mg</li>
+                            <li><strong>Mikro:</strong> Fe, Cu, Zn, Mn, Co</li>
+                            <li><strong>Ulta-iz:</strong> Se, I, Cr, Mo</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🌈 Vitaminler</h4>
+                        <ul>
+                            <li><strong>Yağda çözülebilir:</strong> A, D, E, K</li>
+                            <li><strong>Suda çözülebilir:</strong> B1-B12, C</li>
+                            <li><strong>Antioksidanlar:</strong> E, C, Selen</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>💧 Su ve Elektrolit</h4>
+                        <ul>
+                            <li><strong>Nem:</strong> Sindirim için gerekli</li>
+                            <li><strong>Anyon-Katyon:</strong> Asit-baz dengesi</li>
+                            <li><strong>DCAD:</strong> Diyetsel katyon-anyon farkı</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>1.4 Yem Kalitesi Göstergeleri</h2>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Temel Kalite Parametreleri ve Ölçümleri</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>1. Kuru Madde (DM - Dry Matter)</h4>
+                        <ul>
+                            <li><strong>Tanımı:</strong> Nemden arındırıldığında kalan kısım</li>
+                            <li><strong>Ölçüm:</strong> 105°C'de 3-4 saat kurutma</li>
+                            <li><strong>Önem:</strong> Hayvan tüketim ve besin alımını belirler</li>
+                            <li><strong>Normal Değerler:</strong> Kaba yem %50-90, konsantre %88-92</li>
+                        </ul>
+
+                        <h4>2. Ham Protein (CP - Crude Protein)</h4>
+                        <ul>
+                            <li><strong>Tanımı:</strong> N × 6.25 (Kjeldahl metodu)</li>
+                            <li><strong>Fiziki Form:</strong> Gerçek protein + NPN içerir</li>
+                            <li><strong>RDP vs RUP:</strong> Rumende parçalanan ve by-pass protein</li>
+                            <li><strong>Yeterlilik:</strong> Hayvan türü ve dönemine bağlı</li>
+                        </ul>
+
+                        <h4>3. Ham Yağ (EE - Ether Extract)</h4>
+                        <ul>
+                            <li><strong>Tanımı:</strong> Eter ile ekstrakte edilen lipidler</li>
+                            <li><strong>Enerji Kaynağı:</strong> Karbohidrattan 2.25x fazla enerji</li>
+                            <li><strong>Düzeyi:</strong> Tipik %2-6 (yağlı tohum %15-20)</li>
+                            <li><strong>Oksidasyon Riski:</strong> Yüksek yağ yüksek oksidasyon riski</li>
+                        </ul>
+
+                        <h4>4. Ham Selüloz (CF - Crude Fiber)</h4>
+                        <ul>
+                            <li><strong>Tanımı:</strong> Yemdeki yapısal karbohidrat</li>
+                            <li><strong>NDF ve ADF:</strong> Daha kullanışlı fiber ölçütleri</li>
+                            <li><strong>Sindirilebilirlik:</strong> Yüksek CF = düşük sindirim</li>
+                            <li><strong>Kaba yemde Önemli:</strong> Ruminan sağlığı için gerekli</li>
+                        </ul>
+
+                        <h4>5. Kül (Ash)</h4>
+                        <ul>
+                            <li><strong>Tanımı:</strong> 600°C'de yakılmada kalan mineraller</li>
+                            <li><strong>Mineral Göstergesi:</strong> Toplam mineral içeriği</li>
+                            <li><strong>Kontaminasyon:</strong> Fazla kül (toprак) kalite sorunu işareti</li>
+                            <li><strong>Normal: %5-12</strong></li>
+                        </ul>
+
+                        <h4>6. NDF (Neutral Detergent Fiber)</h4>
+                        <ul>
+                            <li><strong>İçeriği:</strong> Selüloz + hemiselüloz + lignin</li>
+                            <li><strong>Önem:</strong> Yem tüketimini sınırlar (satiety effect)</li>
+                            <li><strong>Yüksek NDF:</strong> Sindirim hızı yavaş, tüketim az</li>
+                            <li><strong>Ruminant Gerekliliği:</strong> %30-40 NDF essensiyel</li>
+                        </ul>
+
+                        <h4>7. ADF (Acid Detergent Fiber)</h4>
+                        <ul>
+                            <li><strong>İçeriği:</strong> Selüloz + lignin (hemiselüloz hariç)</li>
+                            <li><strong>Sindirilebilirlik Göstergesi:</strong> Yüksek ADF = düşük sindirim</li>
+                            <li><strong>Energji Değeri:</strong> ADF arttıkça NEL düşer</li>
+                            <li><strong>Formül:</strong> NEL (Mcal/kg) = 1.044 - 0.0119 × ADF (%)</li>
+                        </ul>
+
+                        <h4>8. Lignin (ADL)</h4>
+                        <ul>
+                            <li><strong>Yapısı:</strong> Hemiselülozlara çapraz bağlanmış organik polimer</li>
+                            <li><strong>Sindirim Engeli:</strong> Enerji kaynağı değil, sindirim engeli</li>
+                            <li><strong>Artan ADL:</strong> Yem olgunlaştıkça artış (hasat zamanı önemli)</li>
+                            <li><strong>İdeal Silaj ADL:</strong> <3% (erken hasat)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>1.5 Beslenme Parametreleri</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parametre</th>
+                            <th>Kısaltma</th>
+                            <th>Tanımı</th>
+                            <th>Ölçüm Birimi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Net Enerji Laktasyon</td>
+                            <td>NEL</td>
+                            <td>Süt üretim için kullanılabilir enerji</td>
+                            <td>Mcal/kg</td>
+                        </tr>
+                        <tr>
+                            <td>Sindirilebilir Protein</td>
+                            <td>DP</td>
+                            <td>Hayvan tarafından emilinen protein</td>
+                            <td>%</td>
+                        </tr>
+                        <tr>
+                            <td>Rumen Bozulan Protein</td>
+                            <td>RDP</td>
+                            <td>Rumende fermente edilen protein</td>
+                            <td>%</td>
+                        </tr>
+                        <tr>
+                            <td>Rumen Taşınan Protein</td>
+                            <td>RUP</td>
+                            <td>By-pass protein (ince bağırsakta sindirim)</td>
+                            <td>%</td>
+                        </tr>
+                        <tr>
+                            <td>Diyetsel Katyon-Anyon Farkı</td>
+                            <td>DCAD</td>
+                            <td>(Na + K) - (Cl + S) elektrolit dengesi</td>
+                            <td>mEq/kg DM</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- YEM KAYNAKLARI -->
+            <div id="feed-sources" class="content-section">
+                <h1>Yem Kaynakları ve Sınıflandırması</h1>
+                <p class="subtitle">Hayvansal ve Bitkisel Yem Maddeleri</p>
+
+                <h2>2.1 Tahıl ve Buğdaygiller</h2>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Tahıl Tahılların Yapısı ve Besin Değeri</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Tahılların Yapısı</h4>
+                        <ul>
+                            <li><strong>Endosperm:</strong> Nişasta ve protein (besinin %80'i)</li>
+                            <li><strong>Jaerm:</strong> Yağ, vitamin, protein (besinin %10'u)</li>
+                            <li><strong>Kepek:</strong> Fiber, mineral, vitamin (dış katmanlar)</li>
+                            <li><strong>Embriyol:</strong> Yağ ve emülsüflatr (küçük ama önemli)</li>
+                        </ul>
+
+                        <h4>Arpa (Barley)</h4>
+                        <ul>
+                            <li><strong>Protein:</strong> %11-13</li>
+                            <li><strong>Yağ:</strong> %2-2.5</li>
+                            <li><strong>Selüloz:</strong> %4-6 (kepek kalınlığından)</li>
+                            <li><strong>Enerji (NEL):</strong> 1.52 Mcal/kg</li>
+                            <li><strong>Uyum:</strong> Sığır, koyun, domuz (çiftlik genel)</li>
+                        </ul>
+
+                        <h4>Mısır (Corn/Maize)</h4>
+                        <ul>
+                            <li><strong>Protein:</strong> %8-9 (düşük)</li>
+                            <li><strong>Yağ:</strong> %3.5-4 (tahıllar arasında en yüksek)</li>
+                            <li><strong>Enerji (NEL):</strong> 1.63 Mcal/kg (yüksek)</li>
+                            <li><strong>Rumen FV:</strong> Yavaş fermante (stable rumen pH)</li>
+                            <li><strong>Renk Pigmentleri:</strong> Xantophyll (yolk coloring için önemli)</li>
+                        </ul>
+
+                        <h4>Buğday (Wheat)</h4>
+                        <ul>
+                            <li><strong>Protein:</strong> %13-14 (tahıllar arasında en yüksek)</li>
+                            <li><strong>Yağ:</strong> %2</li>
+                            <li><strong>Enerji (NEL):</strong> 1.58 Mcal/kg</li>
+                            <li><strong>Gluten Durumu:</strong> Yüksek gluten (bazı hayvanlar hassas olabilir)</li>
+                        </ul>
+
+                        <h4>Çavdar (Rye)</h4>
+                        <ul>
+                            <li><strong>Protein:</strong> %10-12</li>
+                            <li><strong>Yağ:</strong> %1.5</li>
+                            <li><strong>Enerji (NEL):</strong> 1.45 Mcal/kg</li>
+                            <li><strong>Özel Bulgu:</strong> Alkaloid ergot kontaminasyonu riski</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>2.2 Yağlı Tohum ve Ürünleri</h2>
+                <div class="card important">
+                    <h4>Soya ve Soya Ürünleri (Glycine max)</h4>
+                    <ul>
+                        <li><strong>Soybean Meal:</strong> %44-48 protein (en yaygın protein kaynağı)</li>
+                        <li><strong>Tam Yağlı Soya:</strong> %18-20 yağ, %36-38 protein</li>
+                        <li><strong>Antinutrisyonel Faktörler:</strong> Tripsin inhibitörü, üreaz</li>
+                        <li><strong>Işlem Gerekliliği:</strong> Isıl işlem (autoklave, ekstrüzyon) zorunlu</li>
+                        <li><strong>Metiyonin Düşüklüğü:</strong> Sintetik metiyonin ilave gerekli</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Kanola ve Kanola Ürünleri (Brassica napus)</h4>
+                    <ul>
+                        <li><strong>Kanola Meal:</strong> %35-38 protein</li>
+                        <li><strong>Yağ Profili:</strong> Yüksek oleik asit (sağlık için iyidir)</li>
+                        <li><strong>Soya Alternatifi:</strong> Dünya soya eksikliğinde tercih</li>
+                        <li><strong>Glukozinolat:</strong> Tiroid sorunları riski (düşük seviyede, modern çeşitler OK)</li>
+                    </ul>
+                </div>
+
+                <h2>2.3 Hayvansal Yem Maddeleri</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kaynak</th>
+                            <th>Protein (%)</th>
+                            <th>Yağ (%)</th>
+                            <th>Aspartımı</th>
+                            <th>Kullanım</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Balık Unu</strong></td>
+                            <td>60-72</td>
+                            <td>6-10</td>
+                            <td>Ömega-3 zengin</td>
+                            <td>Kanatlı, deniz ürünleri</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Et Unu</strong></td>
+                            <td>50-55</td>
+                            <td>8-12</td>
+                            <td>Kemik minerali</td>
+                            <td>Besicilik (ruminant yasak)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tavuk Unu</strong></td>
+                            <td>65-72</td>
+                            <td>10-15</td>
+                            <td>Amino asit dengeli</td>
+                            <td>Besicilik, kanatlı, balık</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kreatın</strong></td>
+                            <td>10-14</td>
+                            <td>Düşük</td>
+                            <td>Laktozdan kaynakı</td>
+                            <td>Yavrular, emzirme dönemi</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>2.4 Yeşil Yemler ve Otlatma</h2>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>🌱 Baklagiller Yeşil Yemler</h4>
+                        <ul>
+                            <li><strong>Yonca (Alfalfa):</strong> %20-22 protein, Ca zengin</li>
+                            <li><strong>Fiğ (Vetch):</strong> %18-20 protein, çok lezzetli</li>
+                            <li><strong>Korunga:</strong> %16-18 protein, verim düşük</li>
+                            <li><strong>Deveci Samanı:</strong> %17-19 protein</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🌾 Buğdaygil Yeşil Yemler</h4>
+                        <ul>
+                            <li><strong>Mısır Hasılı:</strong> %7-8 protein, %70 nem</li>
+                            <li><strong>Buğday Çimi:</strong> %20-22 protein (erken), enerji düşük</li>
+                            <li><strong>Çok Amaçlı Tahıl:</strong> Nisan-Mayıs hasat</li>
+                            <li><strong>İtall Ryegrass:</strong> Hızlı büyüme, beslenme</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🌿 Otlatma Yönetimleri</h4>
+                        <ul>
+                            <li><strong>Münavebeli Otlatma:</strong> Tek arazıda dönüşümlü hayvanci</li>
+                            <li><strong>Kısıtlı Otlatma:</strong> Günlük/saat otlatma sınırı</li>
+                            <li><strong>Hedef Bit Boyu:</strong> 10-15 cm optimal</li>
+                            <li><strong>Topallık Önleyici:</strong> Gübre kontrol, yağmur bekle</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- YEM KALITESI VE DEĞERLENDİRMESİ -->
+            <div id="feed-quality" class="content-section">
+                <h1>Yem Kalitesi ve Değerlendirmesi</h1>
+                <p class="subtitle">Fiziksel, Kimyasal ve Biyolojik Kalite Göstergeleri</p>
+
+                <h2>3.1 Oksidasyon ve Yem Bozulması</h2>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Yemlerin Okside Olması ve Kalite Kaybı Mekanizması</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Oksidasyon Nedir?</h4>
+                        <p>Yemdeki doymamış yağ asitleri ve diğer organik bileşiklerin oksijen ile reaksiyona girerek bozulmasıdır. Bu proses yem kalitesini ciddi şekilde düşürür.</p>
+
+                        <h4>Oksidasyon Nedenleri</h4>
+                        <ul>
+                            <li><strong>Oksijen Maruziyeti:</strong> Depolama sırasında hava teması</li>
+                            <li><strong>Sıcaklık:</strong> Yüksek sıcaklık oksidasyon hızlandırır</li>
+                            <li><strong>Nem:</strong> Yüksek nemde mold aktivitesi</li>
+                            <li><strong>Metal Kontaminasyonu:</strong> Fe, Cu katalitik etki</li>
+                            <li><strong>Işık:</strong> Foto-oksidasyon riski</li>
+                        </ul>
+
+                        <h4>Oksidasyon Sonuçları</h4>
+                        <ul>
+                            <li><strong>Acılaşma ve Nahoş Koku:</strong> Rancid flavor development</li>
+                            <li><strong>Vitamin Yıkımı:</strong> A ↓ 50-70%, D ↓, E ↓ 30-50%, B vitamini ↓</li>
+                            <li><strong>Enerji Değerinde Azalma:</strong> Yağ bileşiklerinin değeri düşer</li>
+                            <li><strong>Protein Kalitesi Düşüşü:</strong> Amino asitlerin bağlanması</li>
+                            <li><strong>Pigment Maddeleri Kaybı:</strong> Beta-karoten, xantofil yok olur</li>
+                            <li><strong>Hayvan Çıkışında Azalma:</strong> Tüketim ve sindirim azalması</li>
+                        </ul>
+
+                        <h4>Oksidasyon Göstergeleri</h4>
+                        <ul>
+                            <li><strong>Peroksit Değeri:</strong> Erken oksidasyon göstergesi (başlangıçta artış sonra azalış)</li>
+                            <li><strong>TBA (Thiobarbituric Acid) Değeri:</strong> İleri oksidasyon göstergesi</li>
+                            <li><strong>Rancidex Testi:</strong> Viskozimetri yöntemiyle oksidasyon hızı</li>
+                            <li><strong>Duyusal Değerlendirme:</strong> Koklama, tadım (profesyonel tarafından)</li>
+                        </ul>
+
+                        <h4>Oksidasyon Önleme Stratejileri</h4>
+                        <ul>
+                            <li><strong>Antioksidanlar:</strong> BHA, BHT, Ethoxyquin (0.15 % e kadar)</li>
+                            <li><strong>Doğal Antioksidanlar:</strong> Vitamin E, C, rosemary extract</li>
+                            <li><strong>Uygun Depolama:</strong> Serin, kuru, karanlık yer</li>
+                            <li><strong>Hava Sızdırmazlık:</strong> Vakumlu ambalaj veya N2 şişirmesi</li>
+                            <li><strong>Kısa Depolama Süresi:</strong> Maksimum 3-6 ay tüketim hedefi</li>
+                            <li><strong>Metal Kontaminasyonu Engelleme:</strong> Elektromıknatıs, metal detektör</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>3.2 Sindirim Denemeleri ve Sindirilebilirlik</h2>
+                <div class="card important">
+                    <h4>Klasik Sindirim Denemesi (In Vivo)</h4>
+                    <p><strong>Prensip:</strong> Hayvanın tükettiği besin madde miktarından dışkıda bulunan miktarı çıkararak sindirilen miktarı hesaplamak.</p>
+                    
+                    <h4>Adımlar</h4>
+                    <ol>
+                        <li><strong>Beslenme Dönemi:</strong> 7-14 gün (yem alışkanlığı)</li>
+                        <li><strong>Toplama Dönemi:</strong> Genellikle 7-10 gün (kesin sonuç)</li>
+                        <li><strong>Yem Tutarı:</strong> Hayvanın tüketiğini kaydedilme</li>
+                        <li><strong>Dışkı Toplama:</strong> Toplam dışkı ağırlık ve miktar</li>
+                        <li><strong>Analiz:</strong> Yem ve dışkının kimyasal analizi</li>
+                        <li><strong>Hesaplama:</strong> Sindirim Katsayısı = (Alınan - Dışkıya Atılan) / Alınan × 100</li>
+                    </ol>
+
+                    <h4>Avantajları ve Sınırlamaları</h4>
+                    <ul>
+                        <li>✅ Doğrudan ölçüm (gerçek sindirim)</li>
+                        <li>✅ Tüm hayvan türlerine uygulanabilir</li>
+                        <li>❌ Zaman alıcı (3-4 hafta)</li>
+                        <li>❌ Pahalı (vet. araştırma istasyonlarında)</li>
+                        <li>❌ Hayvan işçiliği yoğun</li>
+                    </ul>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>İndikatör Metodu ve In Vitro Sindirim Deneyleri</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>İndikatör Metodu</h4>
+                        <p><strong>Prensip:</strong> Yemdeki besin maddesi ile indikatör arasında sabit bir oran olması prensibine dayanır.</p>
+
+                        <ul>
+                            <li><strong>Doğal İndikatörler:</strong> Selüloz, Asitte Eriyen Kül (ADL)</li>
+                            <li><strong>Yapay İndikatörler:</strong> Cr2O3, CrEDTA, Poliethilen glikol</li>
+                            <li><strong>Formül:</strong> Sindirim Katsayısı = 100 - (100 × İndikatör Oranı)</li>
+                        </ul>
+
+                        <h4>In Vitro (Şişede) Sindirim Deneyleri</h4>
+                        <ul>
+                            <li><strong>Tilley-Terry Metodu:</strong> Rumen sıvısı + artificial saliva</li>
+                            <li><strong>Pell-Schofield Metodu:</strong> Basitleştirilmiş versiyon</li>
+                            <li><strong>NIRS (Near Infrared Reflectance):</strong> Spektrometrik tahmini</li>
+                            <li><strong>Kolaylık:</strong> Hızlı (24-48 saat), ekonomik</li>
+                            <li><strong>Sınırlama:</strong> Standart yemlerde kalibre gerekli</li>
+                        </ul>
+
+                        <h4>Sindirilme Faktörlerini Etkileyen Durumlar</h4>
+                        <ul>
+                            <li>Hayvanın yaşı (yaşlı hayvanlarda sindirim düşer)</li>
+                            <li>Hayvanın kilosu ve metabolik durumu</li>
+                            <li>Sindirim sistemi kapasitesi (hastalık durumunda azalabilir)</li>
+                            <li>Yemdeki selüloz oranı (yüksek = düşük sindirim)</li>
+                            <li>Yemdeki yağ miktarı (aşırı yüksek = sindirim inhibisyonu)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>3.3 Protein Kalitesi ve Biyolojik Değerlilik</h2>
+                <div class="card success">
+                    <h4>🔬 Protein Kalitesinin Değerlendirilmesi</h4>
+                    
+                    <h4>Protein Fraksiyonları</h4>
+                    <table style="width: 100%; margin: 10px 0;">
+                        <tr>
+                            <td><strong>Ham Protein (CP):</strong> Kjeldahl metodu (N × 6.25)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rumen Bozulan Protein (RDP):</strong> Rumende fermente edilen protein</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rumen Taşınan Protein (RUP / By-pass):</strong> Ince bağırsakta sindirim</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Metabolik Protein:</strong> RUP + Mikrobiyel Protein</td>
+                        </tr>
+                    </table>
+
+                    <h4>Biyolojik Değerlilik (BV)</h4>
+                    <p><strong>Tanımı:</strong> Vücutta tutulan nitrogenin, vücuda giren nitraja oranıdır.</p>
+                    <p><strong>Formül:</strong> BV = (Alınan N - Dışkıya Atılan N - İdrarla Atılan N) / (Alınan N - Dışkıya Atılan N) × 100</p>
+                    
+                    <h4>Amino Asit Profili</h4>
+                    <ul>
+                        <li><strong>Esansiyel AA:</strong> Ruminantlar rumende sen sintetize etmediğinden tüm AA gerekli</li>
+                        <li><strong>Sınırlayıcı AA:</strong> Kafilik & Metiyonin (özellikle kanatlıda)</li>
+                        <li><strong>PDCAAS (Protein Digestibility Amino Acid Score):</strong> Çağdaş ölçüt</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- YEM İŞLEME TEKNİKLERİ -->
+            <div id="processing" class="content-section">
+                <h1>Yem İşleme Teknikleri</h1>
+                <p class="subtitle">Konsantre ve Kaba Yemlerin Fiziksel, Kimyasal ve Mekanik İşlemeleri</p>
+
+                <h2>4.1 Konsantre Yemler İçin İşleme Teknikleri</h2>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>🔨 Öğütme (Grinding)</h4>
+                        <ul>
+                            <li><strong>Amaç:</strong> Parça boyutunu küçültmek</li>
+                            <li><strong>Türleri:</strong> Çekiç değirmeni, disk değirmeni, silindir değirmeni</li>
+                            <li><strong>Ülkemizdeki Yaygınlık:</strong> En ekonomik ve basit</li>
+                            <li><strong>Avantajı:</strong> Ucuz, bakım kolay</li>
+                            <li><strong>Dezavantajı:</strong> Tozlaşma, besiniş kaybı</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🔥 Ekstrüzyon</h4>
+                        <ul>
+                            <li><strong>Amaç:</strong> Isı + basınç ile protein denatürasyonu ve gelatinizasyon</li>
+                            <li><strong>Sıcaklık:</strong> 120-200°C (makine çıkışında)</li>
+                            <li><strong>Basınç:</strong> 3000-6000 psi</li>
+                            <li><strong>Ürünler:</strong> Pet maması, balık yemi, tam yağlı soya</li>
+                            <li><strong>Yararları:</strong> Sindirilebilirlik artışı, antinutrisyonel faktörlerin yok edilmesi</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>💨 Patlatma (Micronizing)</h4>
+                        <ul>
+                            <li><strong>Amaç:</strong> Işınlama ile partiküllerin ısıtılması</li>
+                            <li><strong>Sıcaklık:</strong> 150-170°C (yüksek hızlı)</li>
+                            <li><strong>Basınç:</strong> Düşük (atmosferik)</li>
+                            <li><strong>Kullanım:</strong> Mısır, arpa, nişasta ürünleri</li>
+                            <li><strong>Avantajı:</strong> Nişasta jelatinizasyonu, sindirilebilirlik ↑</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🌡️ Kaynatma (Cooking)</h4>
+                        <ul>
+                            <li><strong>Amaç:</strong> Rutubet + ısı kombinasyonu ile işlem</li>
+                            <li><strong>Sıcaklık:</strong> 100°C (su altında) +</li>
+                            <li><strong>Süresi:</strong> 30-60 dakika</li>
+                            <li><strong>Ürünler:</strong> Balık, kemik unu üretimi</li>
+                            <li><strong>Etkinliği:</strong> Tripsin inhibitörü, tiaminaz enzimi yok oluyor</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>💧 Islatma (Soaking)</h4>
+                        <ul>
+                            <li><strong>Amaç:</strong> Su emme ile partikülleri yumuşatma</li>
+                            <li><strong>Süre:</strong> 2-6 saat (sıcak suyla daha hızlı)</li>
+                            <li><strong>Kullanım:</strong> Azalan sahalar, arpa (eski hayvanlar)</li>
+                            <li><strong>Avantajı:</strong> Aspirasiyon riski azalması, kolay yutma</li>
+                            <li><strong>Dezavantajı:</strong> Yuvarlama, fermantasyon riski</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🍄 Kabuk Alma (Decorticating)</h4>
+                        <ul>
+                            <li><strong>Amaç:</strong> Dış kabuğu çıkartarak sindirilebilirlik ↑</li>
+                            <li><strong>Oranı:</strong> %30-50 kabuğun çıkartılması</li>
+                            <li><strong>Ürünler:</strong> Yağlı tohum ürünleri, buğday</li>
+                            <li><strong>Avantajı:</strong> Fiber azalması, sindirilebilirlik artışı</li>
+                            <li><strong>Dezavantajı:</strong> Pahalı, yer kaybı</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>4.2 Peletleme (Pelleting)</h2>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Peletleme Teknolojisi ve Bağlayıcılar</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Peletleme Amacları</h4>
+                        <ul>
+                            <li><strong>Tozlaşma Önleme:</strong> Taşıma ve depolamada hazırlık kaybı azalması</li>
+                            <li><strong>Otomatik Yemlik Uyumluluğu:</strong> Makine ilerleyişi kolaylaştırma</li>
+                            <li><strong>Yem Seçiciliği Önleme:</strong> Tüm bileşenler birlikte tüketiliyor</li>
+                            <li><strong>Yem Katkı Maddelerinin Korunması:</strong> Vitamin, ilaç kayıplarını az altma</li>
+                            <li><strong>Depolama Verimliliği:</strong> Hecan ve taşıma maliyeti ↓</li>
+                            <li><strong>Yerden Tasarruf:</strong> Depolama alanında kompakt yer</li>
+                            <li><strong>İşletme Ekonomisi:</strong> Daha hızlı yemlenme = işçilik azalması</li>
+                        </ul>
+
+                        <h4>Peletleme Süreci</h4>
+                        <ol>
+                            <li><strong>Öğütme:</strong> Keskin boyutlandırma (4-8 mm ideal)</li>
+                            <li><strong>Nem Ayarlanması:</strong> %12-14 nem gerekli (sıcak buhar enjeksiyonu)</li>
+                            <li><strong>Ön Isıtma:</strong> Pelet makinesi öncesinde</li>
+                            <li><strong>Peletleme:</strong> Basınç + ısı kombinasyonu (120-150°C)</li>
+                            <li><strong>Soğutma:</strong> Ani soğutma (40°C'ye inmesi)</li>
+                            <li><strong>Boyut Seçimi:</strong> Hayvan türüne uygun</li>
+                            <li><strong>Paketleme:</strong> Nem denetimi ile seçme</li>
+                        </ol>
+
+                        <h4>Pelet Bağlayıcıları (Binders)</h4>
+                        <table style="width: 100%; margin: 10px 0;">
+                            <thead>
+                                <tr>
+                                    <th>Bağlayıcı</th>
+                                    <th>Kullanım (%)</th>
+                                    <th>Özellikleri</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Bentonit</strong></td>
+                                    <td>1-3</td>
+                                    <td>Kilden oluşan, su absorbe edici, ısıllandıkça aktivite artış</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lignosülfat</strong></td>
+                                    <td>1-2</td>
+                                    <td>Kağıt endüstrisinden, doğal polimer, ekonomik</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Karboksimetilselüloz (CMC)</strong></td>
+                                    <td>0.5-1</td>
+                                    <td>Selüllüz türevi, viskoziteyi artırıcı, emülsüflatr</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Guar Zamkı (Guar Gum)</strong></td>
+                                    <td>0.5-1</td>
+                                    <td>Guar bitkisinden, yüksek viskozite, doğal</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Atapulgit Kili</strong></td>
+                                    <td>1-2</td>
+                                    <td>Bentonite benzer, kuruluğu kontrol, antiaglomerant</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Patates Nişastası</strong></td>
+                                    <td>2-4</td>
+                                    <td>Jelatinizasyon yaparak bağlama, düşük verimli ama beslenme</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Briketleme vs Peletleme</h4>
+                        <ul>
+                            <li><strong>Pelet:</strong> Küçük silindir (8-16 mm), yüksek basınç</li>
+                            <li><strong>Briket:</strong> Daha büyük (30-50 mm), bazı hayvanlar için tercih</li>
+                            <li><strong>Seçim:</strong> Hayvan boyutu ve yemlik özellikleri</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>4.3 Kaba Yemler İçin İşleme Teknikleri</h2>
+                <div class="card">
+                    <h4>Fiziksel İşleme Teknikleri</h4>
+                    <ul>
+                        <li><strong>Kıyım (Chopping):</strong> Saman/ot kesme (5-10 cm parçalar)</li>
+                        <li><strong>Balyalama:</strong> Kompak paketleme (toprak, silindir, küp)</li>
+                        <li><strong>Yığın Yapımı:</strong> Boşa yığılama (çapraz ventilasyon)</li>
+                        <li><strong>Kurutma:</strong> Doğal (güneş) veya yapay (sıcak hava)</li>
+                    </ul>
+
+                    <h4>Kimyasal İşleme</h4>
+                    <ul>
+                        <li><strong>Üre İlavesi:</strong> Proteince fakir samanı zenginleştirmek (%1-3)</li>
+                        <li><strong>Amonyum Hidroksit:</strong> Nişasta sindirilebilirliğini artırma</li>
+                        <li><strong>Kireç Muamelesi (Alkali):</strong> Selüloz erişebilirliğini artırma</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- YEM KATKÏ MADDELERI -->
+            <div id="additives" class="content-section">
+                <h1>Yem Katkı Maddeleri (Feed Additives)</h1>
+                <p class="subtitle">Performans Artırıcılar, Koruyucular ve Fonksiyonel Maddeler</p>
+
+                <h2>5.1 Yem Katkı Maddelerinde Aranan Özellikler</h2>
+                <div class="info-box">
+                    <h4>Temel Kriterler</h4>
+                    <ul>
+                        <li>✅ <strong>Güvenlik Profili:</strong> Insan ve hayvan sağlığı açısından güvenli</li>
+                        <li>✅ <strong>Etkinlik:</strong> Deneylerle hayvanlar üzerinde kanıtlanmış</li>
+                        <li>✅ <strong>Rezidü Bırakmaması:</strong> Hayvan dokularında birikme yok</li>
+                        <li>✅ <strong>Ekonomiklik:</strong> Yem maliyetini fazla artırmaması gereken getirisi</li>
+                        <li>✅ <strong>Sınırlandırılmış Toksisidye:</strong> Maksimum güvenli doz belirlenmiş</li>
+                        <li>❌ <strong>Toksik Sınır Belirlenmesi GEREKTİR</strong> (soruda test ediliyor)</li>
+                    </ul>
+                </div>
+
+                <h2>5.2 Probiyotikler, Prebiyotikler, Sinbiyotikler</h2>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Biyotik Ürünlerin Sınıflandırması ve İşlevi</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Probiyotikler (Probiotic)</h4>
+                        <p><strong>Tanımı:</strong> Canlı mikroorganizmalar (bakteri/maya) yemin içinde hayvanın beslenme sağlığını iyileştiren</p>
+                        
+                        <ul>
+                            <li><strong>Ana Bakteri Türleri:</strong>
+                                <ul>
+                                    <li>Lactobacillus species (L. acidophilus, L. fermentum)</li>
+                                    <li>Bifidobacterium species</li>
+                                    <li>Bacillus cereus subsp. toyoi</li>
+                                </ul>
+                            </li>
+                            <li><strong>Maya Türleri:</strong> Saccharomyces cerevisiae</li>
+                            <li><strong>Etki Yeri:</strong> Ince bağırsak (özellikle cecum ve kolon)</li>
+                            <li><strong>Mekanizması:</strong>
+                                <ul>
+                                    <li>Yararlı bakteri popülasyonunu artırma</li>
+                                    <li>Zararlı bakterilerin inhibisyonu</li>
+                                    <li>Bağırsak pH ayarlaması</li>
+                                    <li>Sindirim enzimlerinin toplanması</li>
+                                </ul>
+                            </li>
+                            <li><strong>Yararları:</strong> İshal azalması, büyüme performansı ↑, bağışıklık ↑</li>
+                        </ul>
+
+                        <h4>Prebiyotikler (Prebiotic)</h4>
+                        <p><strong>Tanımı:</strong> Seçici olarak yararlı bakteri büyümesini destekleyen fermente edilemeyen besin unsurları</p>
+                        
+                        <ul>
+                            <li><strong>Ana Tipler:</strong>
+                                <ul>
+                                    <li><strong>Inulin:</strong> Fruktospoliimer (E.g., chicory root)</li>
+                                    <li><strong>FOS (Fructooligosaccharides):</strong> Kısa zincir fruktoslar</li>
+                                    <li><strong>MOS (Mannanoligosaccharides):</strong> Maya dindim hücresi duvarlarından</li>
+                                    <li><strong>Arabinoxylans:</strong> Buğday taklacağı fiberi</li>
+                                </ul>
+                            </li>
+                            <li><strong>Etki Yeri:</strong> Kalın bağırsak (cecum, kolon)</li>
+                            <li><strong>Mekanizması:</strong>
+                                <ul>
+                                    <li>Selektif fermentasyon (Lactobacillus ve Bifidobacteria beslenme)</li>
+                                    <li>Uçucu yağ asidi üretim (özellikle butirat)</li>
+                                    <li>Patojenik bakteri adezyon engelleme</li>
+                                </ul>
+                            </li>
+                            <li><strong>Yararları:</strong> Bağırsak sağlığı, minerallerin biyoyararlanımı ↑, immün fonksiyon</li>
+                        </ul>
+
+                        <h4>Sinbiyotikler (Synbiotics)</h4>
+                        <ul>
+                            <li><strong>Tanımı:</strong> Probiyotik + Prebiyotik kombinasyonu</li>
+                            <li><strong>Sinerji:</strong> Probiyotiklerin çoğalması için ön koşul hazırlama</li>
+                            <li><strong>Örnek:</strong> Lactobacillus + İnulin</li>
+                            <li><strong>Avantajı:</strong> Ayrı kullanımdan daha etkili sonuç</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>5.3 Enzimler ve Emülgatörler</h2>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>🧬 Eksojen Enzimler</h4>
+                        <ul>
+                            <li><strong>Kaynağı:</strong> Bakteri, mantar, hayvansal (virüslerden DEĞIL)</li>
+                            <li><strong>Türleri:</strong>
+                                <ul>
+                                    <li>Proteaz (protein sindirimi)</li>
+                                    <li>Amilaz (nişasta sindirimi)</li>
+                                    <li>Lipaz (yağ sindirimi)</li>
+                                    <li>Sellülaz (selüloz sindirimi)</li>
+                                    <li>Xylanaz (hemselüloz sindirimi)</li>
+                                    <li>β-glucanaz (glukan sindirimi)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Etkinlik:</strong> Hayvanın endojen enzim eksikliğinde</li>
+                            <li><strong>Kullanım:</strong> Kama için en fazla (düşük enzim harabiyeti)</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🧴 Emülgatörler</h4>
+                        <ul>
+                            <li><strong>Lesitin (Lecithin):</strong> Yağ ve su arasında emülsiyon</li>
+                            <li><strong>Monogliserid ve Digliserid:</strong> Yağ sindirim yardımcısı</li>
+                            <li><strong>Amfolitler:</strong> Sabun benzeri etki</li>
+                            <li><strong>Faydaları:</strong>
+                                <ul>
+                                    <li>Yağ sindirilebilirliği ↑</li>
+                                    <li>Bağırsak mukozasının sağlığı</li>
+                                    <li>Performans iyileştirmesi</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>5.4 Metan Oluşumunu Azaltıcı Maddeler</h2>
+                <div class="warning-box">
+                    <strong>Metan Azaltıcı Maddeler (Ruminant İçin):</strong>
+                    <br>✅ Yemlere kloroform, iodoform, halojenize metan analogları
+                    <br>✅ Ionofor antibiyotikler (monensin, lasalocid) - Gram+ bakterileri inhibe
+                    <br>✅ Bitkisel ekstrakt ve esansiyel yağlar
+                    <br>✅ Probiyotikler (dolaylı etki)
+                    <br>❌ Kaba yem ağırlıklı besleme AZALTMAZ (tersine metanı arttırır)
+                </div>
+
+                <h2>5.5 Antioksidanlar ve Antimikrobiyeller</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Madde</th>
+                            <th>Maksimum Doza</th>
+                            <th>Fonksiyonu</th>
+                            <th>Kaynağı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>BHA (Butylated Hydroxyanisole)</strong></td>
+                            <td>150 ppm</td>
+                            <td>Antioksidan (yağ)</td>
+                            <td>Sentetik</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BHT (Butylated Hydroxytoluene)</strong></td>
+                            <td>150 ppm</td>
+                            <td>Antioksidan</td>
+                            <td>Sentetik</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ethoxyquin</strong></td>
+                            <td>150 ppm</td>
+                            <td>Antioksidan (özellikle yağ)</td>
+                            <td>Sentetik</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vitamin E</strong></td>
+                            <td>Varyükleri</td>
+                            <td>Doğal antioksidan</td>
+                            <td>Doğal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rosemary Extract</strong></td>
+                            <td>Varyükleri</td>
+                            <td>Doğal antioksidan</td>
+                            <td>Bitkisel</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- SİLAJ YAPIMI -->
+            <div id="silage" class="content-section">
+                <h1>Silaj Yapımı ve Muhafazası</h1>
+                <p class="subtitle">Fermentasyon Biyokimyası ve Kalite Kontrolü</p>
+
+                <h2>6.1 Silaj Nedir?</h2>
+                <p>Silaj, taze bitkisel materyalin (genellikle mısır, ot, hayır) anaerobik koşullarda laktik asit bakterileri tarafından fermentasyonu sonucu oluşan koruma altında yaşlı yemdir.</p>
+
+                <h2>6.2 Silaj Yapımı Prosesi (Schritt) </h2>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Silaj Yapım Aşamaları ve Fermentasyon Süreci</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Aşama 1: Hasat ve Öğütme</h4>
+                        <ul>
+                            <li><strong>Mısır Silajı:</strong> Süt çizgisi 1/2 seviyesi (çiçeklenme sonrası 30-35 gün)</li>
+                            <li><strong>Kum Oranı:</strong> %30-35 kuru madde</li>
+                            <li><strong>Parça Boyutu:</strong> 0.5-1.5 cm (hava çıkarma için)</li>
+                            <li><strong>Bilir Malzeme:</strong> Temizlik ve metal kontaminasyonu kontrolü</li>
+                        </ul>
+
+                        <h4>Aşama 2: Silo Dolumu (Filling)</h4>
+                        <ul>
+                            <li><strong>Sıkıştırma:</strong> Hava çıkartmak için mekanik presyon (traktör, baskılaştırıcı)</li>
+                            <li><strong>Basınç Gerekliliği:</strong> 1 ton materyal = 45-55 cm düşey silo yaşamı</li>
+                            <li><strong>Hızlı Dolum:</strong> 48 saat içinde silo tamamlama (oksidatif kayıp azalması)</li>
+                            <li><strong>Yoğunluk İdeal:</strong> 600-750 kg/m³ (kompakt yapı)</li>
+                        </ul>
+
+                        <h4>Aşama 3: Kapatma (Sealing)</h4>
+                        <ul>
+                            <li><strong>Airtight Seal:</strong> Hava sızıntısı tamamen engelleme</li>
+                            <li><strong>Örtü Tipi:</strong> Plastik tarpoulin, polietilen film (kalınlık minimum 0.15 mm)</li>
+                            <li><strong>Kenarlar Ağırlıklı:</strong> Rüzgar vs hava sızıntısı tehlükesine karşı taş veya toprak</li>
+                            <li><strong>Acil Tamirler:</strong> Delinme gözlemlenirse hemen yama</li>
+                        </ul>
+
+                        <h4>Aşama 4: Fermentasyon (0-21 gün)</h4>
+                        <ul>
+                            <li><strong>Faz 1 (0-2 gün):</strong> Araeobik bakteri faaliyeti → O2 tüketimi</li>
+                            <li><strong>Faz 2 (2-5 gün):</strong> Laktik asit bakteri aktivasyonu → pH düşüşü başla</li>
+                            <li><strong>Faz 3 (5-21 gün):</strong> Laktik asit birikimi → pH 3.5-4.5'e düşme</li>
+                            <li><strong>Optimal pH:</strong> Mısır silajı için 3.8-4.2 uygun</li>
+                            <li><strong>Estabilite:</strong> 21 gün sonrası silaj kararlılaşır</li>
+                        </ul>
+
+                        <h4>Aşama 5: Depolama (Long-term)</h4>
+                        <ul>
+                            <li><strong>Süresi:</strong> 6-12 ay (istenirse daha uzun)</li>
+                            <li><strong>Sıcaklık:</strong> Sabit tutma (soğuk yerler tercih)</li>
+                            <li><strong>Kontrolü:</strong> Ayda 1 kez hasar kontrolü</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>6.3 Silaj Kalitesi Göstergeleri</h2>
+                <div class="card important">
+                    <h4>Fiziksel Değerlendirme</h4>
+                    <ul>
+                        <li>🟩 <strong>Renk:</strong> Altın-sarı veya koyu yeşil (ideal)</li>
+                        <li>🟨 <strong>Kötü Renkler:</strong> Parlak sarı, siyah, yeşilimsi beyaz (sorun işareti)</li>
+                        <li>👃 <strong>Koku:</strong> Lezzet anise / kesif asit kokusu (iyi)</li>
+                        <li>🚫 <strong>Kötü Kokular:</strong> Rancid, amonyak, putrefactive (fermantasyon hatası)</li>
+                        <li>🔍 <strong>Yapı:</strong> Tütün benzeri lif tanımı (iyi)</li>
+                        <li>🍄 <strong>Kontaminasyon:</strong> Küf yok, yabancı madde yok</li>
+                    </ul>
+
+                    <h4>Kimyasal Göstergeler</h4>
+                    <table style="width: 100%; margin-top: 10px;">
+                        <tr>
+                            <td><strong>Kuru Madde (DM):</strong> %25-35 ideal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>pH:</strong> 3.8-4.2 (düşük = iyi fermantasyon)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Laktik Asit:</strong> >5% KM'de ideal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bütirik Asit:</strong> <1% (yüksek = Clostridium kontaminasyonu işareti)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Amonyak-N:</strong> <8% toplam HP</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NDF:</strong> <50% (enerjik silaj)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h2>6.4 Silaj Problemleri ve Çözümleri</h2>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Aerobik Bozulma ve Heterofermentatif Bakteri</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Aerobik Bozulma (Aerobic Spoilage)</h4>
+                        <p><strong>Nedeni:</strong> Silo açıldıktan sonra hava temas + yüksek sıcaklık</p>
+                        
+                        <ul>
+                            <li><strong>Semptomları:</strong> Isınma, küflenme, yem kayıpları (saybak 2-3 gün sonra ciddi)</li>
+                            <li><strong>Nedenleri:</strong>
+                                <ul>
+                                    <li>Yüksek yüzey alanı (ızgaralar az kullanıldı)</li>
+                                    <li>Silo açıldıktan sonra yavaş tüketim (sıcak mevsim)</li>
+                                    <li>Hava şartları (nem, sıcaklık)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Çözümü:</strong> Heterofermentatif BAK inokulantı (L. buchneri)</li>
+                        </ul>
+
+                        <h4>Heterofermentatif Laktik Asit Bakterileri (L. buchneri)</h4>
+                        <p><strong>Mekanizması:</strong> Laktik asit + etanol + CO2 üretir (homofermentatif L. acidophilus yerine)</p>
+                        
+                        <ul>
+                            <li><strong>Avantajı:</strong> Etanol + CO2 volatilizasyonu → aerobik koruma</li>
+                            <li><strong>Dezavantajı:</strong> Biraz daha yüksek pH (4.3-4.5)</li>
+                            <li><strong>Uygulaması:</strong> Silo doldururken inokulant enjeksiyonu (108-109 CFU/g)</li>
+                            <li><strong>Etkinliği:</strong> Açılmış siloda 3-5 gün ek koruma sağlayabilir</li>
+                        </ul>
+
+                        <h4>Clostridium Enfeksiyonu (Bütirik Asit Yüksekliği)</h4>
+                        <ul>
+                            <li><strong>Nedeni:</strong> Düşük kuru madde (%<20) + yetersiz sıkıştırma</li>
+                            <li><strong>Sonuç:</strong> Bütirik asit >1% (kötü tat, sağlık riski)</li>
+                            <li><strong>Önleme:</strong> Hasat zamanını ileriye alarak KM artırma</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RUMINANT BESLENME METABOLİZMASI -->
+            <div id="ruminant" class="content-section">
+                <h1>Ruminant Beslenme Metabolizması</h1>
+                <p class="subtitle">Rumende Fermentasyon ve Sindirim Fizyolojisi</p>
+
+                <h2>7.1 Karbonhidrat Metabolizması</h2>
+                <div class="card important">
+                    <h4>📊 Ruminant vs Monogastrik Fark</h4>
+                    
+                    <h4>Ruminantlarda Karbohidrat Sindirimi</h4>
+                    <ul>
+                        <li><strong>Yol:</strong> Selülozik karbohidrat → Rumende fermentasyon → Uçucu yağ asitleri (VFA)</li>
+                        <li><strong>VFA Üretimi:</strong>
+                            <ul>
+                                <li><strong>Asetat (%60-70):</strong> Kaba yem → süt yağı sentezi (önemli)</li>
+                                <li><strong>Propiyonat (%20-30):</strong> Glukoneogenez → enerji (önemli)</li>
+                                <li><strong>Butirat (%5-10):</strong> Ketone body → enerji</li>
+                            </ul>
+                        </li>
+                        <li><strong>Enerji Sağlayış:</strong> İçinde %75 enerji ihtiyacı VFA'dan karşılanır</li>
+                    </ul>
+
+                    <h4>Propiyonat Önemi</h4>
+                    <ul>
+                        <li>Ruminantlar için glukoneogenez en önemli öncü madde</li>
+                        <li>Rumende propiyonik asit↑ = Süt yağı sentezi AZALIR (kesme paradoksu)</li>
+                        <li>Kaba yem ↑ = Asetat ↑ = Süt yağı ↑ (tercih edilen)</li>
+                        <li>Konsantre ↑ = Propiyonat ↑ = Süt yağı ↓</li>
+                    </ul>
+
+                    <h4>Rumen pH'sı ve Selüloz Sindirimi</h4>
+                    <ul>
+                        <li><strong>Normal pH:</strong> 6.5-7.0 (fibroliter bakteri aktivitesi optimal)</li>
+                        <li><strong>Kritik pH:</strong> <5.5'de selüloz sindiriminde ciddi azalma (%50+)</li>
+                        <li><strong>Reason:</strong> Fibroliter bakterilerin inaktivasyonu</li>
+                        <li><strong>Nedeni:</strong> Yüksek konsantre, tahıl alımı</li>
+                        <li><strong>Sonuç:</strong> Asidosis, ishal, laminitis riski</li>
+                    </ul>
+                </div>
+
+                <h2>7.2 Protein Metabolizması (RDP vs RUP)</h2>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Ruminant Protein Fraksiyonları ve Metabolik Protein</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>RDP (Rumen Degradable Protein)</h4>
+                        <ul>
+                            <li><strong>Tanımı:</strong> Rumende mikroorganizmalar tarafından parçalanan protein</li>
+                            <li><strong>Kullanım:</strong> Mikrobiyel protein sentezine faydalanır</li>
+                            <li><strong>Dönem:</strong> Rumende 4-6 saat içinde</li>
+                            <li><strong>Kaynaklar:</strong> Çoğu otlar, taneler (yüksek RDP)</li>
+                            <li><strong>Aminoasit:</strong> Mikrobial peptidaza tarafından amino asitlere ayrışır</li>
+                            <li><strong>Amonyak Üretimi:</strong> Fazla RDP ↑ amonyak → idrarla kaybı</li>
+                        </ul>
+
+                        <h4>RUP (Rumen Undegradable Protein / By-pass Protein)</h4>
+                        <ul>
+                            <li><strong>Tanımı:</strong> Rumende parçalanmadan ince bağırsakta sindirim gören protein</li>
+                            <li><strong>Yolculuk:</strong> Rumen → Omasum → Abomasum → Ince Bağırsak</li>
+                            <li><strong>Sindirim Yeri:</strong> Ince bağırsakta pepsin, tripsin, chymotrypsin (endojen enzimler)</li>
+                            <li><strong>Kaynaklar:</strong> Işılı işlem görmüş yemler (deri yünü = yüksek RUP)</li>
+                            <li><strong>Faydalar:</strong> Amino asit kaynağı + NPN kaybını azaltma</li>
+                        </ul>
+
+                        <h4>By-pass Protein Oluşturma Yöntemleri</h4>
+                        <ul>
+                            <li><strong>Formaldehit:</strong> Protein-aldehid kompleksleri oluştur (0.5-1.5% formaldehit)</li>
+                            <li><strong>Isı Uygulaması:</strong> Aşırı ısı protein yapısını değiştirir (100-150°C)</li>
+                            <li><strong>Tanen İçeren Bitkiler:</strong> Doğal by-pass (e.g., acorn, sainfoin)</li>
+                            <li><strong>Oksiyod (Oxidation İşlemi):</strong> Protein çapraz bağlanması</li>
+                            <li><strong>Glutaraldehit:</strong> Protein çapraz bağlanması (formaldehit alternatifi)</li>
+                            <li><strong>❌ Bentonit:</strong> By-pass yapmaz, pelet bağlayıcısıdır</li>
+                        </ul>
+
+                        <h4>Metabolik Protein (MP)</h4>
+                        <ul>
+                            <li><strong>Tanımı:</strong> Mikrobiyel protein + RUP'un toplamı</li>
+                            <li><strong>Formül:</strong> MP = (RDP × 0.65) + RUP</li>
+                            <li><strong>Hesaplama:</strong> Rumende %65 mikrob protein sentez verimliliği kabul edilir</li>
+                            <li><strong>Gerçek Kullanım:</strong> Ince bağırsakta tam emilim varsayımı</li>
+                            <li><strong>Önem:</strong> Yüksek verimli hayvanlarda (süt sığırı, besi hayvanı) kritiktir</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>7.3 Elektrolit Denge (DCAD - Anyon-Katyon Farkı)</h2>
+                <div class="card success">
+                    <h4>⚖️ Elektrolit Dengesinin Beslenme Açısından Önemı</h4>
+                    
+                    <p><strong>DCAD Nedir?</strong> (Dietary Cation-Anion Difference)</p>
+                    <p><strong>Formül:</strong> DCAD (mEq/kg) = (Na + K) - (Cl + S)</p>
+                    
+                    <h4>Normal Değerler ve Dönemler</h4>
+                    <ul>
+                        <li><strong>Emiştirecek Dönemi:</strong> +200 mEq/kg (laktasyona hazırlanma)</li>
+                        <li><strong>Prepatöm (Kurutma Sonu):</strong> -200 mEq/kg (hipokalseniiyi arttırma)</li>
+                        <li><strong>Laktasyon Dönemi:</strong> +100 ila +200 mEq/kg</li>
+                        <li><strong>Besi Hayvan Dönemi:</strong> +200-300 mEq/kg</li>
+                    </ul>
+
+                    <h4>DCAD Etkileri</h4>
+                    <table style="width: 100%; margin-top: 10px; font-size: 12px;">
+                        <tr>
+                            <td><strong>Yüksek DCAD (+300):</strong> Kan pH ↑ (alkaloz) → Hipokalsemi riski</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Optimal DCAD (+150-200):</strong> Mineral emilimi optimal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Düşük DCAD (-100 ila -200):</strong> Metabolik asidoz → Ca emilimi ↑</td>
+                        </tr>
+                    </table>
+
+                    <h4>Doğumdan Sonra Hipokalsemi Önlemesi (Prepatöm Stratejisi)</h4>
+                    <ul>
+                        <li><strong>Negative DCAD Hayırı:</strong> Kurutma sonu 3 hafta içinde</li>
+                        <li><strong>Yöntemi:</strong> Klor ve sülfür artırarak elektrolit dengesini çevirme</li>
+                        <li><strong>Madde Seçimi:</strong> Amoniyum klorür, magnesium sulfat ekle</li>
+                        <li><strong>Sonuç:</strong> Doğumdan sonra hipokalsemi %10'a düşürme (tedavi 30-40% başarısız)</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- YEM FORMÜLASYONU -->
+            <div id="formulation" class="content-section">
+                <h1>Yem Formülasyonu ve Dengeleme</h1>
+                <p class="subtitle">Hayvan Ihtiyaç ve Yem Maddesinin Uyumlaştırılması</p>
+
+                <h2>8.1 Formülasyonun Temel İlkeleri</h2>
+                <div class="card">
+                    <h4>1. Hayvan İhtiyaçlarının Belirlenmesi</h4>
+                    <ul>
+                        <li>Yaş ve cinsiyeti</li>
+                        <li>Verim (süt, et, yumurta)</li>
+                        <li>Vücut koşulu (BCS)</li>
+                        <li>Dönem (gebelik, laktasyon, kurutma)</li>
+                        <li>Sağlık durumu</li>
+                    </ul>
+
+                    <h4>2. Besin Maddesinin Belirlenmesi</h4>
+                    <ul>
+                        <li>Enerji (NEL, ME, TDN)</li>
+                        <li>Protein (HP, DP, RDP, RUP)</li>
+                        <li>Yağ (toplam, EFA profili)</li>
+                        <li>Mineraller (Ca, P, Mg, K, Na, Cl, S)</li>
+                        <li>Vitaminler (A, D, E, B kompleksi)</li>
+                        <li>Fiber (NDF, ADF)</li>
+                    </ul>
+
+                    <h4>3. Yem Maddeleri Seçimi</h4>
+                    <ul>
+                        <li>Kullanılabilirlik</li>
+                        <li>Fiyat/Fayda oranı</li>
+                        <li>Antinutrisyonel faktörler</li>
+                        <li>Saklı kalitesi</li>
+                    </ul>
+
+                    <h4>4. Dengeleme Yöntemleri</h4>
+                    <ul>
+                        <li>Pearson's Square Metodu (2 materyaliyle enerji/protein)</li>
+                        <li>Cebir (Lineer Denklemler)</li>
+                        <li>Bilgisayar Programları (NRC, CNCPS)</li>
+                        <li>Iteratif Yöntemi (Deneme-yanılma)</li>
+                    </ul>
+                </div>
+
+                <h2>8.2 Beslenme Denge Kontrol Listeleri</h2>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Farklı Hayvan Tiplerinin Beslenme Gereksinimleri</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Emiştirecek Yetişkin Sığır</h4>
+                        <table style="width: 100%; font-size: 12px; margin-top: 10px;">
+                            <tr>
+                                <td><strong>NEL:</strong> 1.4-1.5 Mcal/kg</td>
+                                <td><strong>Protein:</strong> %10-12</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ca:</strong> %0.4-0.5</td>
+                                <td><strong>P:</strong> %0.3-0.4</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NDF:</strong> %30-40</td>
+                                <td><strong>DCAD:</strong> +200 mEq/kg</td>
+                            </tr>
+                        </table>
+
+                        <h4>Yüksek Verim Süt Sığırı (30+ L/gün)</h4>
+                        <table style="width: 100%; font-size: 12px; margin-top: 10px;">
+                            <tr>
+                                <td><strong>NEL:</strong> 1.6-1.7 Mcal/kg</td>
+                                <td><strong>Protein:</strong> %16-18</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MP:</strong> %9-10</td>
+                                <td><strong>NDF:</strong> %28-32</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ca:</strong> %0.6-0.7</td>
+                                <td><strong>P:</strong> %0.4-0.5</td>
+                            </tr>
+                        </table>
+
+                        <h4>Besicilik Hayvanları (İtme Dönemi)</h4>
+                        <table style="width: 100%; font-size: 12px; margin-top: 10px;">
+                            <tr>
+                                <td><strong>NEL:</strong> 1.6-1.7 Mcal/kg</td>
+                                <td><strong>Protein:</strong> %12-14</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NDF:</strong> <20%</td>
+                                <td><strong>Ca/P:</strong> 2:1 oranı</td>
+                            </tr>
+                        </table>
+
+                        <h4>Kanatlı (Tavuk - Yumurta Tavuğu)</h4>
+                        <table style="width: 100%; font-size: 12px; margin-top: 10px;">
+                            <tr>
+                                <td><strong>ME:</strong> 2700-2800 kcal/kg</td>
+                                <td><strong>Protein:</strong> %16-18</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Metiyonin:</strong> %0.35</td>
+                                <td><strong>Lizin:</strong> %0.75</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ca:</strong> %3.5-4</td>
+                                <td><strong>P:</strong> %0.3-0.4</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SINAV İPUÇLARI -->
+            <div id="exam-tips" class="content-section">
+                <h1>Sınav Başarısı İçin Temel İpuçları</h1>
+                <p class="subtitle">Yem Teknolojileri Sınavında Başarılı Olmak</p>
+
+                <h2>9.1 Yaygın Hatalar ve Düzeltmeleri</h2>
+                <div class="card important">
+                    <h4>❌ HATA 1: "Yemlerin okside olmasında enerji değeri ARTAR"</h4>
+                    <p>✅ <strong>DOĞRU:</strong> Enerji değeri AZALIR (yağ bileşiklerinin parçalanması)</p>
+                </div>
+
+                <div class="card important">
+                    <h4>❌ HATA 2: "Schistosoma erişkinleri safra kanallarında" → "Probiyotikler kalın bağırsaklarda etki gösterir"</h4>
+                    <p>✅ <strong>DOĞRU:</strong> Probiyotikler INce bağırsaklarda etki gösterir; Prebiyotikler kalın bağırsaklarda</p>
+                </div>
+
+                <div class="card important">
+                    <h4>❌ HATA 3: "Ekstrüzyon kaba yemlerin işlenmesinde kullanılır"</h4>
+                    <p>✅ <strong>DOĞRU:</strong> Ekstrüzyon KONSANTRElerde kullanılır (tam yağlı soya, pet maması); Kaba yemlerde KULLANILMAZ</p>
+                </div>
+
+                <div class="card important">
+                    <h4>❌ HATA 4: "Bentonit by-pass protein yapan maddedir"</h4>
+                    <p>✅ <strong>DOĞRU:</strong> Bentonit PELET BAĞLAYICISIDIR; By-pass: Formaldehit, Isı, Glutaraldehit, Oksiyod, Tanen</p>
+                </div>
+
+                <div class="card important">
+                    <h4>❌ HATA 5: "Yüksek konsantre = Asetat ↑"</h4>
+                    <p>✅ <strong>DOĞRU:</strong> Yüksek konsantre = Propiyonat ↑ (asetat AZALIR)</p>
+                    <p>Kaba yem ↑ = Asetat ↑ = Süt yağı ↑</p>
+                </div>
+
+                <h2>9.2 Soru Tipleri ve Strateji</h2>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Konak-Arakonak Eşleştirme Soruları</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Yanlış/Doğru Cümle Soruları Stratejisi</h4>
+                        <p>Genellikle sorular böyle yapılandırılır:</p>
+                        <p><strong>I. İfade</strong> | <strong>II. İfade</strong> | <strong>III. İfade</strong> | <strong>IV. İfade</strong> | <strong>V. İfade</strong></p>
+                        <p>Seçenekler: Kombinasyonlar (I+II, I+III+IV vb.)</p>
+
+                        <h4>Çözüm Stratejisi</h4>
+                        <ol>
+                            <li>Tüm ifadeleri tek tek değerlendirin</li>
+                            <li>Kesin yanlış olanları işaretleyin ❌</li>
+                            <li>Kesin doğru olanları işaretleyin ✅</li>
+                            <li>Belirsiz olanları seçeneğe göre kontrol edin</li>
+                            <li>Seçeneklere tek tek uyuşturun</li>
+                        </ol>
+
+                        <h4>Hızlı Referans: Fermentasyon ve pH</h4>
+                        <table style="width: 100%;">
+                            <tr>
+                                <td><strong>Mısır Silajı pH:</strong> 3.8-4.2 (iyi)</td>
+                                <td><strong>Şu Otu Silajı pH:</strong> 4.5-5.0 (daha zor fermante)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bütirik Asit <1% KM'de:</strong> İyi fermantasyon</td>
+                                <td><strong>Bütirik Asit >1% KM'de:</strong> Clostridium (kötü)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Amonyak N <8% HP:</strong> Normal</td>
+                                <td><strong>Amonyak N >10% HP:</strong> Aşırı bozulma</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <h2>9.3 Son 1 Haftada Ne Yapmalısın?</h2>
+                <ol>
+                    <li><strong>Günde 2 tur:</strong> Sabah 1 saat (teori), akşam 1 saat (sorular)</li>
+                    <li><strong>Yem İşleme Teknikleri:</strong> Hangi yemde hangisi kullanılır (özülleme en çok sorulur)</li>
+                    <li><strong>Silaj Kalitesi Parametreleri:</strong> pH, laktik asit, bütirik asit, amonyak değerleri hafızada tutma</li>
+                    <li><strong>RDP vs RUP:</strong> Rumende parçalanan vs by-pass protein farkı</li>
+                    <li><strong>Ruminant VFA Üretimi:</strong> Kaba yem-asetat, Konsantre-propiyonat ilişkisi</li>
+                    <li><strong>Pelet Bağlayıcıları:</strong> Bentonit, lignosülfat, CMC, guar zamkı kullanım alanları</li>
+                    <li><strong>Sınavdan 2 gün öncesi DİNLEN</strong></li>
+                    <li><strong>Sınavdan 1 gün öncesi: Genel kontrol + uyku</strong></li>
+                </ol>
+
+                <div class="quote">
+                    "Yem Teknolojileri sonunda bir 'sistem' birliğinin. Her yem maddesi için özelliğini ve kullanım alanını öğrendin mi? Sonra bu maddeleri bir araya getirerek hayvan ihtiyaçlarını karşılayan formula oluşturursun. Sistem olduğu için 'random' soru olmaz! Korkma, mantığa güven."
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            sidebarItems.forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+
+            window.scrollTo(0, 0);
+        }
+
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.accordion-icon');
+            
+            header.classList.toggle('open');
+            content.classList.toggle('open');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function printPage() {
+            window.print();
+        }
+
+        window.addEventListener('load', () => {
+            document.getElementById('intro').classList.add('active');
+        });
+    </script>
+</body>
+</html>

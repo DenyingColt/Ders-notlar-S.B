@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helmintoloji Eğitim Portalı - Kapsamlı Ders Notları</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a472a;
+            --secondary: #e63946;
+            --accent: #f77f00;
+            --light-accent: #a8dadc;
+            --background: #f8f9fa;
+            --text-dark: #1d3557;
+            --text-light: #457b9d;
+            --border-light: #ddd;
+            --success: #06a77d;
+            --warning: #d4a574;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #2a5a3a 100%);
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            font-family: Georgia, serif;
+            letter-spacing: 1px;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        .nav-pills a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .nav-pills a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* MAIN LAYOUT */
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* SIDEBAR */
+        aside {
+            width: 280px;
+            background: white;
+            padding: 20px;
+            border-right: 3px solid var(--primary);
+            overflow-y: auto;
+            height: calc(100vh - 80px);
+        }
+
+        .sidebar-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 8px;
+        }
+
+        .sidebar-item {
+            display: block;
+            padding: 10px 12px;
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-bottom: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .sidebar-item:hover, .sidebar-item.active {
+            background: var(--primary);
+            color: white;
+            border-left: 4px solid var(--accent);
+            padding-left: 16px;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            height: calc(100vh - 80px);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            color: var(--primary);
+            font-size: 42px;
+            margin-bottom: 10px;
+            border-bottom: 4px solid var(--accent);
+            padding-bottom: 15px;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            color: var(--primary);
+            font-size: 28px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 20px;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: var(--text-dark);
+            font-size: 16px;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            background: rgba(168, 218, 220, 0.2);
+            padding: 10px;
+            border-left: 3px solid var(--light-accent);
+        }
+
+        p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--accent);
+        }
+
+        .card.important {
+            border-left: 5px solid var(--secondary);
+            background: rgba(230, 57, 70, 0.05);
+        }
+
+        .card.success {
+            border-left: 5px solid var(--success);
+            background: rgba(6, 168, 125, 0.05);
+        }
+
+        .accordion {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 15px 20px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--text-light) 100%);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(90deg, #2a5a3a 0%, #5a7c99 100%);
+        }
+
+        .accordion-header.open {
+            background: var(--accent);
+        }
+
+        .accordion-icon {
+            font-size: 18px;
+            transition: transform 0.3s;
+        }
+
+        .accordion-header.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 20px;
+            background: rgba(255,255,255,0.8);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .accordion-content.open {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        tr:hover {
+            background: rgba(26, 71, 42, 0.05);
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(168, 218, 220, 0.3), rgba(247, 127, 0, 0.2));
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        .quote {
+            border-left: 4px solid var(--accent);
+            padding: 15px 20px;
+            background: rgba(247, 127, 0, 0.08);
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .grid-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--accent);
+        }
+
+        .grid-item h4 {
+            color: var(--primary);
+            background: transparent;
+            padding: 0;
+            border: none;
+            margin-top: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .badge-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .badge-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .badge-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .lifecycle-diagram {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed var(--primary);
+            margin: 20px 0;
+            text-align: center;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .lifecycle-step {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin: 5px;
+            font-weight: 600;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(212, 165, 116, 0.1));
+            border: 2px solid var(--warning);
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(6, 168, 125, 0.1), rgba(168, 218, 220, 0.1));
+            border: 2px solid var(--success);
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .info-box::before {
+            content: "ℹ️ ";
+            font-weight: bold;
+            color: var(--success);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+        }
+
+        .comparison-table td {
+            padding: 12px;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: rgba(26, 71, 42, 0.03);
+        }
+
+        /* SCROLLBAR */
+        aside::-webkit-scrollbar,
+        main::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        aside::-webkit-scrollbar-track,
+        main::-webkit-scrollbar-track {
+            background: var(--background);
+        }
+
+        aside::-webkit-scrollbar-thumb,
+        main::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        aside::-webkit-scrollbar-thumb:hover,
+        main::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+                border-right: none;
+                border-bottom: 3px solid var(--primary);
+                height: auto;
+                max-height: 300px;
+            }
+
+            main {
+                height: auto;
+            }
+
+            .nav-pills {
+                display: none;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div>
+                <div class="logo">🔬 HELMİNTOLOJİ</div>
+                <div class="logo-sub">Kapsamlı Ders Notları & Sınav Hazırlığı Portalı</div>
+            </div>
+            <div class="nav-pills">
+                <a href="#" onclick="scrollToTop()">↑ Başa Dön</a>
+                <a href="#" onclick="printPage()">🖨️ Yazdır</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside>
+            <div class="sidebar-title">📚 BÖLÜMLER</div>
+            <a class="sidebar-item active" onclick="showSection('intro')">Giriş & Temel Kavramlar</a>
+            <a class="sidebar-item" onclick="showSection('nematodes')">Nematodlar (Yuvarlak)</a>
+            <a class="sidebar-item" onclick="showSection('cestodes')">Cestodlar (Tape)</a>
+            <a class="sidebar-item" onclick="showSection('trematodes')">Trematodlar (Yaprak)</a>
+            <a class="sidebar-item" onclick="showSection('diagnosis')">Tanı Yöntemleri</a>
+            <a class="sidebar-item" onclick="showSection('treatment')">Tedavi İlaçları</a>
+            <a class="sidebar-item" onclick="showSection('zoonosis')">Zoonoz Hastalıklar</a>
+            <a class="sidebar-item" onclick="showSection('exam-tips')">Sınav İpuçları</a>
+        </aside>
+
+        <main>
+            <!-- GİRİŞ -->
+            <div id="intro" class="content-section active">
+                <h1>Helmintoloji: Temel Kavramlar</h1>
+                <p class="subtitle">Paraziter Helminntlerin Kapsamlı İncelenmesi</p>
+
+                <h2>1.1 Helmintoloji Nedir?</h2>
+                <p>Helmintoloji, paraziter <span class="highlight">helmintler (solucanlar)</span> hakkında bilim dalıdır. Veteriner Hekimliğinde özellikle evcil hayvanlar, çiftlik hayvanları ve vahşi hayvanları etkileyen solucanların tanısı, tedavisi ve kontrolünü inceler. Helmintler, çok hücreli hayvan parazitleridir ve konakçı dişi veya erkek birey olarak sınıflandırılır.</p>
+
+                <div class="card important">
+                    <h4>Helmintoloji Neden Önemlidir?</h4>
+                    <ul>
+                        <li>Veteriner klinik pratiğinde sık rastlanılan enfeksiyonlar</li>
+                        <li>Ekonomik kayıplara neden olur (canlı hayvan ağırlığında azalma, süt veriminde düşüş)</li>
+                        <li>Zoonoz türler insan sağlığını tehdit eder</li>
+                        <li>Tedavisi ve kontrolü ekonomiktir (erken tanı ve mevsimsel tedavi)</li>
+                    </ul>
+                </div>
+
+                <h2>1.2 Helmintlerin Sınıflandırılması</h2>
+                <p>Helmintler morfolojik özellikleri ve yaşam döngülerine göre üç ana sınıfa ayrılırlar:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sınıf</th>
+                            <th>Türkçe Adı</th>
+                            <th>Morfolojik Özellikler</th>
+                            <th>Yaşam Döngüsü</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>NEMATODA</strong></td>
+                            <td>Yuvarlak Solucan</td>
+                            <td>Silindir şekli, açık dolaşım, dişi-erkek ayrı</td>
+                            <td>Direkt veya indirekt (ara konakla)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CESTODA</strong></td>
+                            <td>Şerit Solucan (Tape Worm)</td>
+                            <td>Segmentli (proglottid), hermafrodit, ara konak gerekli</td>
+                            <td>Her zaman indirekt (ara konakla)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TREMATODA</strong></td>
+                            <td>Yaprak Solucan</td>
+                            <td>Düz yapraklı, hermafrodit, çoğunlukla ara konak gerekli</td>
+                            <td>Genellikle indirekt (ara konakla)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>1.3 Parazit-Konakçı İlişkisi</h2>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>Son Konak (Definitive Host)</h4>
+                        <p>Yetişkin paraziti barındıran hayvan. Parazit burada cinsel olgunluk kazanır ve üreme gerçekleşir.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Ara Konak (Intermediate Host)</h4>
+                        <p>Larval dönemdeki parazitin geliştiği hayvan. Bazı parazitkerde istemsiz konaktır (örn: insan Toxocara için).</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Rezervuar Konak (Reservoir Host)</h4>
+                        <p>Paraziti taşıyan ama hastalık belirtisi göstermeyen hayvan. Enfeksiyonun kaynağıdır.</p>
+                    </div>
+                </div>
+
+                <h2>1.4 Yaşam Döngüsü Tipleri</h2>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Direkt Yaşam Döngüsü (Direct Life Cycle)</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p><strong>Tanım:</strong> Parazit, son konakta tamamını gelişir. Ara konak gerekmez.</p>
+                        <p><strong>Adımlar:</strong></p>
+                        <ol>
+                            <li>Yetişkin parazit → Yumurta/Larva üretimi</li>
+                            <li>Dışkı yoluyla dış ortama yayılma</li>
+                            <li>Dış ortamda embriyonlaşma</li>
+                            <li>Enfektif larva/yumurta ingesti</li>
+                            <li>Yeni konakta tamamlanma</li>
+                        </ol>
+                        <p><strong>Örnekler:</strong> Ostertagia, Trichuris, Ascaris</p>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>İndirekt Yaşam Döngüsü (Indirect Life Cycle)</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p><strong>Tanım:</strong> Parazit, ara konakta larval gelişimini tamamlar. Son konağa ulaştığında yetişkin olur.</p>
+                        <p><strong>Adımlar:</strong></p>
+                        <ol>
+                            <li>Yetişkin parazit → Yumurta/Larva üretimi</li>
+                            <li>Ara konağa giriş (beslenme, vektör ısırması vs.)</li>
+                            <li>Ara konakta larval gelişim (L1 → L2 → L3 vs.)</li>
+                            <li>Son konak ara konağı yediğinde enfeksyon</li>
+                            <li>Son konakta yetişkinleşme</li>
+                        </ol>
+                        <p><strong>Örnekler:</strong> Dipylidium caninum, Dirofilaria immitis, Monezia expansa</p>
+                    </div>
+                </div>
+
+                <h2>1.5 Enfeksiyon Yolları</h2>
+                <ul>
+                    <li><strong>Oral (Per Os):</strong> Enfektif yumurta veya larva yutulması (en yaygın)</li>
+                    <li><strong>Trankutanöz (Transkutan):</strong> Larva cildin penetrasyonu ile (Uncinaria, Strongyloides)</li>
+                    <li><strong>Vektör Aracılığı:</strong> Bit, pireler, sivrisinekler vb. ile (Dipylidium, Dirofilaria)</li>
+                    <li><strong>Transplasenteral:</strong> Hamile konaktan fetüse (Toxocara canis)</li>
+                    <li><strong>Galaktojenik (Süt Yoluyla):</strong> Anneden yavruya süt yoluyla</li>
+                </ul>
+
+                <h2>1.6 Klinik Bulguların Oluşum Mekanizması</h2>
+                <div class="card">
+                    <h4>Parazitler Hastalık Nasıl Yaratır?</h4>
+                    <ul>
+                        <li><strong>Mekanik İzler:</strong> Bağırsak tıkanması, intüsüpsiyonu</li>
+                        <li><strong>Besin Emilimi Azalması:</strong> Parazit barındıran bölgede absorpsiyon azalması</li>
+                        <li><strong>Kanama/Kan Kaybı:</strong> Kan emici parazitler (Uncinaria, Ancylostoma)</li>
+                        <li><strong>Toksin Salınması:</strong> Parazit-kökenli toksinler mukoza irritasyonuna neden olur</li>
+                        <li><strong>Inflamasyonun Neden Olduğu Hasar:</strong> İmmun sistem yanıtı dokunun hasarlanması</li>
+                        <li><strong>Protein Kaybı:</strong> Mukosal penetrasyon nedeniyle plazma proteini sızıntısı</li>
+                        <li><strong>İmmunolojik Yanıt:</strong> Barsak permeabilliğinde artış, antijenik uyarı</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- NEMATODLAR -->
+            <div id="nematodes" class="content-section">
+                <h1>Nematodlar (Yuvarlak Solucanlar)</h1>
+                <p class="subtitle">Veteriner Hekimliğinde Yaygın Endoparazitler</p>
+
+                <h2>2.1 Nematodaların Genel Özellikleri</h2>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>🔬 Morfoloji</h4>
+                        <ul>
+                            <li>Silindir şekli (Phylum Nematoda)</li>
+                            <li>Pseudo-selomat vücut boşluğu</li>
+                            <li>Boyut: 1mm - birkaç meter</li>
+                            <li>Açık dolaşım sistemi yok</li>
+                            <li>Basit sinir sistemi</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>⚖️ Cinsiyet Belirtileri</h4>
+                        <ul>
+                            <li>Dişi ve erkek bireyleri ayrı</li>
+                            <li>Dişi çoğunlukla daha büyük</li>
+                            <li>Erkek posterior'u kıvrık</li>
+                            <li>Çiftleşme cinsiyetçil davranış</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🧬 Yaşam Döngüsü</h4>
+                        <ul>
+                            <li>Direkt veya indirekt olabilir</li>
+                            <li>Larval dönemleri (L1-L4 veya L5)</li>
+                            <li>Dış ortamda embriyonlaşma değişkendir</li>
+                            <li>Enfektif dönem değişkendir</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>2.2 OSTERTAGIA SPP. - Abomasal Parasit</h2>
+                <div class="card important">
+                    <h4>Sınıflandırma ve Tanımı</h4>
+                    <p><strong>Phylum:</strong> Nematoda | <strong>Aile:</strong> Trichostrongylidae | <strong>Cins:</strong> Ostertagia | <strong>Ana Türler:</strong> O. ostertagi (Sığır), O. leptospicularis (Sığır)</p>
+                </div>
+
+                <h3>Genel Özellikleri</h3>
+                <ul>
+                    <li>Ruminantların (Sığır, Koyun, Keçi) <span class="highlight">abomasusuna (4. midesi)</span> yerleşir</li>
+                    <li>Kırmızı renkte, küçük (6-12 mm), yetenek-siz görünüş</li>
+                    <li>Abomasal gastritis ve protein-losing gastroenteropathy yapar</li>
+                    <li>En yaygın parazit hastalığıdır (ekonomik etki yüksek)</li>
+                </ul>
+
+                <h3>Yaşam Döngüsü</h3>
+                <div class="lifecycle-diagram">
+                    <strong>DİREKT YAŞAM DÖNGÜSÜ</strong><br>
+                    <span class="lifecycle-step">Yetişkin ♂♀</span> →
+                    <span class="lifecycle-step">Yumurta</span> →
+                    <span class="lifecycle-step">L1 Larva</span> →
+                    <span class="lifecycle-step">L2 Larva</span> →
+                    <span class="lifecycle-step">L3 (Enfektif)</span> →
+                    <span class="lifecycle-step">Meraya Çıkma</span> →
+                    <span class="lifecycle-step">İngesti</span> →
+                    <span class="lifecycle-step">Yeni Konakta Gelişim</span>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aşama</th>
+                            <th>Yer</th>
+                            <th>Süre (15-20°C)</th>
+                            <th>Özellikler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Yetişkin</td>
+                            <td>Abomasum lamina propria</td>
+                            <td>4-6 hafta</td>
+                            <td>Mukoza içine gömülü, kanama, iltihap</td>
+                        </tr>
+                        <tr>
+                            <td>Yumurta→L1</td>
+                            <td>Abomasum→dışkı</td>
+                            <td>1-2 gün</td>
+                            <td>Dışkıda çoğalma başlar</td>
+                        </tr>
+                        <tr>
+                            <td>L1→L2</td>
+                            <td>Dış ortam (toprak, ot)</td>
+                            <td>2-3 gün</td>
+                            <td>Nemlilik gerekli</td>
+                        </tr>
+                        <tr>
+                            <td>L2→L3</td>
+                            <td>Dış ortam</td>
+                            <td>3-5 gün</td>
+                            <td>Enfektif aşama, beslenme yok</td>
+                        </tr>
+                        <tr>
+                            <td>L3 İngesti</td>
+                            <td>Ot/su yoluyla</td>
+                            <td>2-3 hafta canlı</td>
+                            <td>Meraya çıkan hayvan enfekte olur</td>
+                        </tr>
+                        <tr>
+                            <td>Abomasumda Gelişim</td>
+                            <td>Abomasum epitelinde</td>
+                            <td>6-10 gün</td>
+                            <td>L3→L4→Yetişkin</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Habitat ve Bölümlendirme</h3>
+                <div class="info-box">
+                    <strong>Nerede Yaşar?</strong> Abomasum (ruminantlarda glandular stomach) epitelinin <span class="highlight">lamina propriası</span> (derin mukoza katmanı) içine gömülür. Parietal hücrelerin arasına yerleşerek, bu hücrelerin işlevini bozar ve yangılı tepki oluşturur.
+                </div>
+
+                <h3>Enfeksiyon Yolu</h3>
+                <ul>
+                    <li>Meraya çıkan hayvanlarda enfektif L3 larvaların ingesti</li>
+                    <li>Kontaminli ot ve su kaynağı</li>
+                    <li>İç mekan beslemede enfeksiyon az görülür (L3 canlılığı kısıtlı)</li>
+                    <li>Kış sonu/bahar başında enfeksiyon artışı (kümülatif enfeksiyon ve L4 munis)</li>
+                </ul>
+
+                <h3>Klinik Bulguların Patofiziyolojisi</h3>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Ostertagia'nın Patolojik Mekanizması (ÇOK ÖNEMLİ)</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>1. Parietal Hücre Harabiyeti → pH Artışı (Hipoklorhidri)</h4>
+                        <p><strong>Normal:</strong> Parietal hücreler HCl (hydrochloric acid) üretir, normal pH = 1.5-3.0</p>
+                        <p><strong>Ostertagia Varlığında:</strong></p>
+                        <ul>
+                            <li>Parazit infiltrasyonu parietal hücrelerin harabına neden olur</li>
+                            <li>HCl sekresyonunda ciddi azalma</li>
+                            <li>pH 5-6'ya yükselir (hipoklorhidri/anoklorhidri)</li>
+                            <li>Sonuç: Pepsinojenci pepsin'e dönüşmez</li>
+                        </ul>
+
+                        <h4>2. Chief (Baş) Hücre Hasarı → Pepsin Sekretyonunda Azalma</h4>
+                        <p><strong>Normal:</strong> Chief hücreler pepsinojeni üretir, pepsin protein sindiriminin ilk basamağıdır</p>
+                        <p><strong>Enfeksiyonda:</strong></p>
+                        <ul>
+                            <li>Chief hücreleri zarar gören bölgelerde pepsinojeni üretim azalır</li>
+                            <li>Düşük pH'ta bile pepsin aktive olamaz</li>
+                            <li>Protein sindiriminde ciddi azalma</li>
+                            <li>Konakta protein malabsorpsiyonu oluşur</li>
+                        </ul>
+
+                        <h4>3. Mukosal Protein Kaybı (Protein-Losing Gastroenteropathy)</h4>
+                        <p><strong>Mekanizması:</strong></p>
+                        <ul>
+                            <li>Enfekte edilen abomasum bölgesinde mukosal hücre ölümü (nekroz)</li>
+                            <li>Erozyonlar ve ülserasyonlar oluşur</li>
+                            <li>Bu alanlardan kanama (petekial ve purpurik hemorajiler)</li>
+                            <li>Doku hasarlanması kalp-aciğer hücreleri (endotel) açığa çıkar</li>
+                            <li><span class="highlight">Serum proteini (özellikle albümin)</span> abomasuma sızar</li>
+                        </ul>
+
+                        <h4>4. Serum Protein ve Albümin Düzeyinde Azalma</h4>
+                        <p><strong>Sonuçlar:</strong></p>
+                        <ul>
+                            <li><strong>Hypoproteinemia:</strong> Total protein < 6.0 g/dL (normal 6.5-7.5)</li>
+                            <li><strong>Hypoalbuminemia:</strong> Albümin < 2.5 g/dL</li>
+                            <li>Bu proteinler barrierden kaybedilir, böbrek filtresinden reabsorbe edilemez</li>
+                        </ul>
+
+                        <h4>5. Albüminin Koloidal Osmotik Basıncını Azaltması</h4>
+                        <p><strong>Fizyoloji:</strong></p>
+                        <ul>
+                            <li>Albümin plazmanın en önemli protein'idir (koloidal osmotik basınç için)</li>
+                            <li>Düşük albümin → düşük koloidal osmotik basınç</li>
+                            <li>Sıvı doku aralığına hareket eder (ödem)</li>
+                            <li><strong>Ödöm gelişir:</strong> Çene altı (dewlap), bacaklar, karın boşluğu</li>
+                        </ul>
+
+                        <h4>6. İshal ve Dışkı Rengi Değişimi</h4>
+                        <p><strong>Mekanizması:</strong></p>
+                        <ul>
+                            <li>Mukosal yangısı → barsak peristaltizmesi artışı</li>
+                            <li>Protein sindiriminde azalma → bifidum faktörü azalması (dışkıda bulunan bilirubin)</li>
+                            <li>Dışkı rengi açık (sarı-gri) olur (koyu renk olması bilirubin nedeniyle)</li>
+                            <li>Ağır enfeksiyonda kan içeren ishal (kanlı ishal)</li>
+                        </ul>
+
+                        <h4>7. Anemi Oluşumu</h4>
+                        <ul>
+                            <li>Mükosal kanama → direktkan kaybı</li>
+                            <li>Kronik enfeksiyonda hemosiderin birikimi (renali kayıp)</li>
+                            <li>Hipokupremiye (bakır malabsorpsiyonu) nedeniyle hemoglobin sentezinde azalma</li>
+                            <li>Sonuç: Hipokromik, mikrositer anemi</li>
+                        </ul>
+
+                        <h4>8. Genel Hastalık Bulguları</h4>
+                        <ul>
+                            <li><strong>Büyüme Geriliği:</strong> Protein eksikliği, besin emilimi azalması</li>
+                            <li><strong>Soluk Mukozalar:</strong> Anemiden</li>
+                            <li><strong>Kilo Kaybı:</strong> İshal, malabsorpsiyon</li>
+                            <li><strong>Letarji, Anoreksia:</strong> Genel malaise</li>
+                            <li><strong>Apati:</strong> Enfeksiyon şiddeti ile korelasyon</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Klinik Bulgular Özeti</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bulgu</th>
+                            <th>Hafif Enfeksiyon</th>
+                            <th>Orta Enfeksiyon</th>
+                            <th>Şiddetli Enfeksiyon</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>İshal</strong></td>
+                            <td>Yok veya hafif</td>
+                            <td>Müköz</td>
+                            <td>Kanlı, müköz</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ödöm</strong></td>
+                            <td>Yok</td>
+                            <td>Hafif (çene altı)</td>
+                            <td>Belirgin (tüm vücut)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mukoza Rengi</strong></td>
+                            <td>Normal pembe</td>
+                            <td>Hafif soluk</td>
+                            <td>Çok soluk/beyaz</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kilo/Büyüme</strong></td>
+                            <td>Hafif etkilenmiş</td>
+                            <td>Orta etkilenmiş</td>
+                            <td>Ciddi geriliş</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Serum Protein</strong></td>
+                            <td>Normal-hafif düşük</td>
+                            <td>Düşük (5-6 g/dL)</td>
+                            <td>Çok düşük (<5 g/dL)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Tanı</h3>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Ostertagia Tanısı İçin Kullanılan Yöntemler</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>1. Dışkı Muayenesi (Koproloji)</h4>
+                        <ul>
+                            <li><strong>Flotasyon Yöntemi:</strong> Dışkıda parasite yumurtalarını görür</li>
+                            <li><strong>Şabut Sayısı:</strong> FEC (Fecal Egg Count) = Yumurta/gram dışkı</li>
+                            <li>Ortalama: 50-500 epg (hafif), 500-2000 epg (orta), >2000 epg (ağır)</li>
+                            <li>Trichostrongylidae yumurtaları ayırır (büyüklük, şekil)</li>
+                        </ul>
+
+                        <h4>2. Kültür Tekniği</h4>
+                        <ul>
+                            <li>Dışkı larva kültürü yapılarak L3'e kadar geliştir</li>
+                            <li>Morfolojik özellikleriyle tanı koyulur</li>
+                            <li>Trichostrongyloid türlerini ayırır</li>
+                            <li>Epg < 100 olan örneklerde yararlı</li>
+                        </ul>
+
+                        <h4>3. Klinik Muayene ve Biyokimyasal Testler</h4>
+                        <ul>
+                            <li>Serum protein ölçümü (elektroforez, kolorimetre)</li>
+                            <li>Albümin/Globulin oranı</li>
+                            <li>A/G oranı ters (albümin düşük, globulin yüksek)</li>
+                            <li>Hemoglobin ölçümü (anemi derecesi)</li>
+                        </ul>
+
+                        <h4>4. Post-Mortem Tanı</h4>
+                        <ul>
+                            <li>Abomasum mukozyasında (flocculated papillae) görülür</li>
+                            <li>Hematoxylin-eosin boyadı histolojik kesitlerde parazitler görülür</li>
+                            <li>Mukoza kalınlığında artış (hiperplazi)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Tedavi</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>İlaç</th>
+                            <th>Mekanizması</th>
+                            <th>Doz (Sığır)</th>
+                            <th>Etkinliği</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Levamisol</strong></td>
+                            <td>Asetilkolin agonisti (paraliz)</td>
+                            <td>7.5 mg/kg IV/IM</td>
+                            <td>Çok iyi (>95%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ivermectin</strong></td>
+                            <td>GABA agonisti</td>
+                            <td>0.2 mg/kg SC/IM</td>
+                            <td>Mükemmel (99%+)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Doramectin</strong></td>
+                            <td>GABA agonisti</td>
+                            <td>0.2 mg/kg SC/IM</td>
+                            <td>Mükemmel (99%+)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fenbendazol</strong></td>
+                            <td>Mitokondrial blokaj</td>
+                            <td>15 mg/kg PO x 3 gün</td>
+                            <td>İyi (90%+)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Albendazol</strong></td>
+                            <td>Mitokondrial blokaj</td>
+                            <td>10-15 mg/kg PO x 2-3 gün</td>
+                            <td>İyi (90%+)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Önlenme ve Kontrol</h3>
+                <ul>
+                    <li><strong>Mevsimsel Tedavi:</strong> Kış sonunda, baharda preventif tedavi</li>
+                    <li><strong>Rotasyon Otlatma:</strong> Meralar arasında hayvanlı değişimi 2-3 haftalık aralıklarla</li>
+                    <li><strong>Pasture Yönetimi:</strong> İç mekanda kış geçirmek enfeksiyonu azaltır</li>
+                    <li><strong>Aşırı Otlatmayı Engelleme:</strong> Kontaminasyonu minimize eder</li>
+                    <li><strong>Genetik İçü Seçimi:</strong> Dayanıklı ırklar tercih edilir</li>
+                </ul>
+
+                <h2>2.3 TOXOCARA CANIS - Yavru Paraziti</h2>
+                <div class="card important">
+                    <h4>Sınıflandırma</h4>
+                    <p><strong>Phylum:</strong> Nematoda | <strong>Aile:</strong> Ascarididae | <strong>Cins:</strong> Toxocara | <strong>Tür:</strong> T. canis</p>
+                </div>
+
+                <h3>Genel Özellikleri</h3>
+                <ul>
+                    <li>Köpeklerin <span class="highlight">ince bağırsaklarında</span> yaşar (ileostomum 6-10 cm ince solucan)</li>
+                    <li>Dişi ağır şekilde 245mm, erkek 100mm kadar</li>
+                    <li>Beyaz-krem renkte, canlı görünüş</li>
+                    <li>Çok yaygın, özellikle yavrularda enfektif</li>
+                    <li><strong>Zoonoz:</strong> İnsan fertil yumurta ingesti ile enfekte olabilir (visceral larva migrans)</li>
+                </ul>
+
+                <h3>Yaşam Döngüsü (KOMPLİKE - Önemli!)</h3>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Toxocara canis'in Çeşitli Bulaş Yolları</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>YOL 1: Yumurta İngesti (Direk) - YAVRULARDA</h4>
+                        <p><strong>Sıra:</strong> Hamile dişi → Transplasenteral → Fetüste L4 → Yumurta yutulması → Ince bağırsakta yetişkinleşme</p>
+                        <ul>
+                            <li>Hamile köpekde L4 larva uterusta →  fetüsün portal venine geçer</li>
+                            <li>Fetüsün akciğerinde migrasyonundan → ince bağırsakta kalmaz</li>
+                            <li>Yavru doğduktan sonra colostrum yoluyla L4 ingesti</li>
+                            <li>Ince bağırsakta yetişkinleşme (6-8 hafta)</li>
+                            <li>Dışkıda yumurta çıkmaya başlar (sonrasında enfektif)</li>
+                        </ul>
+
+                        <h4>YOL 2: Paratenik (Ek Konaklar) - Yavruda ve Erişkinlerde</h4>
+                        <p><strong>Sıra:</strong> Enfektif yumurta ingesti → Ince bağırsakta L2→L3→Ince bağırsakta yetişkinleşme</p>
+                        <ul>
+                            <li>Embriyonlaşmış yumurta (7-14 gün) enfektif hale gelir</li>
+                            <li>Köpek ince bağırsakta yumurta yutarsa → L2'ye dönüşür</li>
+                            <li>Ince bağırsak epitelinde (sıkı yer) kalmayan L2 penetrasyon yapar</li>
+                            <li>Viscera ve farklı dokulara migrasyonla sadece kalır (Somatic Migration)</li>
+                        </ul>
+
+                        <h4>YOL 3: Transplasenteral Bulaş - EN ÖNEMLİ KÖPEK YAVRUSUNDA</h4>
+                        <p><strong>Mekanizması:</strong></p>
+                        <ul>
+                            <li>Hamile dişi enfektif yumurta yutarsa →  ince bağırsakta L2 penetrasyonu</li>
+                            <li>Somatic larva (L2) dokuda saklı → fetüse transpseonteral geçer</li>
+                            <li>L2 fetüs akciğeğinde vererek → dolaşıma girerek ince bağırsakda yetişkinleşme</li>
+                            <li>Yavru doğduğunda zaten enfekte durumda</li>
+                            <li>Dışkıda 2-3 hafta sonra yumurta görülür</li>
+                        </ul>
+
+                        <h4>YOL 4: Galaktojenik Bulaş (İsteğe Bağlı) - Kolostrum yoluyla</h4>
+                        <ul>
+                            <li>Anne sütünde L2 larva içeren göz atılması</li>
+                            <li>Yavru ingesti → ince bağırsakta gelişim</li>
+                            <li>Emzirme süresi boyunca devam edebilir</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Konaklar</h3>
+                <ul>
+                    <li><strong>Son Konak:</strong> Köpek, tüm evcil hayvanlar (kedi, tavuk), insan (istenmeyen)</li>
+                    <li><strong>Ara Konak:</strong> Yok (paratenik konak: ufak kuş, rodent, insekt - devam eden enfeksiyon)</li>
+                    <li><strong>Reservoir:</strong> Isı köpek, kedi (kronik enfeksiyon taşıyan)</li>
+                </ul>
+
+                <h3>Klinik Bulgular</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Yaş Grubu</th>
+                            <th>Bulgular</th>
+                            <th>Şiddet</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Yavru (2-12 hafta)</strong></td>
+                            <td>Abdominal distansi, protuberans, iyi yemekten rağmen kilo kaybı, anemi (soluk mukozalar), ishal (krem-sarı), yumurta veya yazı solucan dışkıda</td>
+                            <td>Çok ağır</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Erişkin Köpek</strong></td>
+                            <td>Genellikle asemptomatik, nadir ishal, kilo kaybı</td>
+                            <td>Hafif</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Immunsupressed</strong></td>
+                            <td>Visceral larva migrans (akciğer, karaciğer, göz tutulumu), nörolojik bulgular</td>
+                            <td>Ciddi</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Patofiziyoloji - Neden Anemi Yapar?</h3>
+                <div class="warning-box">
+                    <strong>Anemi Mekanizması:</strong> Toxocara larva migrasyonu sırasında ince bağırsak epiteline penetrasyon → Mukosal hasar → Makro ve mikro kanamalar → Serum albumini kaybı (protein malabsorpsiyonu) → Hipoproteinemia → Ödöm riski + Direkt kan kaybı = Anemi
+                </div>
+
+                <h3>Tanı</h3>
+                <ul>
+                    <li><strong>Koproloji:</strong> Dışkıda Toxocara yumurtalarının flotasyonla bulunması (etkilişin başından 2-3 hafta sonra görülür)</li>
+                    <li><strong>Seroloji:</strong> ELISA - antikorların tespiti (erken tanı)</li>
+                    <li><strong>Klinik Bulgular:</strong> Yavruda anemi + soluk mukozalar + abdominal distansi = son dereceişin şüphe duyulması</li>
+                </ul>
+
+                <h3>Tedavi</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>İlaç</th>
+                            <th>Doz</th>
+                            <th>Yol</th>
+                            <th>Tekrar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Praziquantel</td>
+                            <td>5-10 mg/kg</td>
+                            <td>PO</td>
+                            <td>Tek doz</td>
+                        </tr>
+                        <tr>
+                            <td>Fenbendazol</td>
+                            <td>50 mg/kg</td>
+                            <td>PO x 3 gün</td>
+                            <td>Haftada 1-2 kez tekrar (yavrular)</td>
+                        </tr>
+                        <tr>
+                            <td>Milbemycin</td>
+                            <td>2 mg/kg</td>
+                            <td>PO</td>
+                            <td>Tekrarlı (yavrular)</td>
+                        </tr>
+                        <tr>
+                            <td>Levamisol</td>
+                            <td>10 mg/kg</td>
+                            <td>PO/IV</td>
+                            <td>Haftada 1 kez</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Zoonoz Etkileri</h3>
+                <div class="card important">
+                    <h4>İnsan Sağlığı Açısından ÖNEMLİ</h4>
+                    <ul>
+                        <li><strong>Visceral Larva Migrans (VLM):</strong> İnsan enfektif yumurta yutarsa, L2 insan dokularında göç eder</li>
+                        <li><strong>Ocular Larva Migrans (OLM):</strong> Larva göze yerleşirse görme kaybı riski (ciddi)</li>
+                        <li><strong>Yolu:</strong> Enfektif yumurta (7-14 gün) → Kirli el → Ağız</li>
+                        <li><strong>Risk Grubu:</strong> Çocuklar (oyun sırasında)</li>
+                    </ul>
+                </div>
+
+                <h3>Önlenme ve Kontrol</h3>
+                <ul>
+                    <li><strong>Düzenli Vermifujasyon:</strong> Yavrular haftada 1 kez (8 hafta) sonra ayda 1 kez</li>
+                    <li><strong>Hamile Dişilerin Tedavisi:</strong> Doğum öncesi tedavi (transplasenteral bulaşı azaltır)</li>
+                    <li><strong>Kolon Temizliği:</strong> Enfektif yumurtaları temizlemek</li>
+                    <li><strong>Higyenik Koşullar:</strong> Çocuklara kapısı konusunda eğitim</li>
+                </ul>
+
+                <h2>2.4 DİPYLİDİUM CANINUM - Bit Paraziti (Kısa Özet)</h2>
+                <div class="card">
+                    <h4>YAPIDA SADELEŞTİRİLMİŞ NEMATOD DEĞİL - CESTODA'DAN FATladığını unutmayın!</h4>
+                    <p><strong>Ana Özellikleri:</strong></p>
+                    <ul>
+                        <li><strong>Sınıf:</strong> CESTODA (yani tape worm, nematod DEĞİL)</li>
+                        <li><strong>Boyut:</strong> 15-60 cm</li>
+                        <li><strong>Şekli:</strong> Cucumber-benzeri segment</li>
+                        <li><strong>Konak:</strong> Köpek, kedi</li>
+                        <li><strong>Ara Konak:</strong> Bit (Ctenocephalides), Pireler (Pulex)</li>
+                        <li><strong>Enfeksiyon:</strong> Enfekte bit yutulması (köpek bit ısırdığında)</li>
+                        <li><strong>Bulgu:</strong> Anüste irritasyon, dışkıda proglottid (segment)</li>
+                    </ul>
+                </div>
+
+                <h2>2.5 DIROFILARIA IMMITIS - Kalp Solucanı</h2>
+                <div class="card important">
+                    <h4>ÇOK ÖNEMLİ PARAZIT - Kardiyopulmoner Hastalık Yapar</h4>
+                    <p><strong>Phylum:</strong> Nematoda | <strong>Aile:</strong> Onchocercidae | <strong>Tür:</strong> D. immitis</p>
+                </div>
+
+                <h3>Genel Özellikleri</h3>
+                <ul>
+                    <li>Köpeklerin <span class="highlight">sağ atriumu ve pulmoner artere</span> yerleşir (yetişkin)</li>
+                    <li>Uzun, ince, beyaz solucan (11-31 cm)</li>
+                    <li>İndirekt yaşam döngüsü (sivrisinekler ara konak)</li>
+                    <li>Tropis bölgelerde ve ılıman bölgelerde yaygın</li>
+                    <li>Ciddi kardiyopulmoner semptomları yapar</li>
+                </ul>
+
+                <h3>Yaşam Döngüsü</h3>
+                <div class="lifecycle-diagram">
+                    <strong>İNDİREKT YAŞAM DÖNGÜSÜ (SİVRİSİNEK ARA KONAĞIDIR)</strong><br>
+                    <span class="lifecycle-step">Köpekte Yetişkin</span> →
+                    <span class="lifecycle-step">Microfilariae Kanında</span> →
+                    <span class="lifecycle-step">Sivrisinekten Emme</span> →
+                    <span class="lifecycle-step">Sivrisinekte L1→L3</span> →
+                    <span class="lifecycle-step">Köpek Işırısında Enfeksiyon</span> →
+                    <span class="lifecycle-step">Subkutan Doku Göçü</span> →
+                    <span class="lifecycle-step">Kanını Ulaşma</span> →
+                    <span class="lifecycle-step">Yetişkinleşme (sağ atrium)</span>
+                </div>
+
+                <h3>Habitat (ÇOK ÖNEMLİ!)</h3>
+                <ul>
+                    <li><strong>Yetişkin:</strong> Sağ atrium ve pulmoner arterinin lümeninde</li>
+                    <li><strong>Microfilariae:</strong> Çevresel kanda sirkülasyon</li>
+                    <li>Bu lokalizasyon ciddi kardiyopulmoner hasar yapar (kalp output azalması)</li>
+                </ul>
+
+                <h3>Patofiziyoloji - Neden Hastalık Yapar?</h3>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Dirofilaria immitis'in Hastalık Oluşturma Mekanizması</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>1. Vena Cava Sendromu (Nadir ama ÇOK Ciddi)</h4>
+                        <ul>
+                            <li>Çok sayıda solucan sağ atriuma yerleşirse → venöz tıkanıklık</li>
+                            <li>Triphasik (3 aşamalar) kardiyak output azalması</li>
+                            <li>Hemoliz ve akut böbrek yetmezliği</li>
+                            <li>Ciddi ve hızlı ölümcül olabilir</li>
+                        </ul>
+
+                        <h4>2. Pulmoner Hipertansiyon</h4>
+                        <ul>
+                            <li>Solucanlar pulmoner arter içinde yerleşir → vasküler endotelde hasar</li>
+                            <li>İntimal kalınlaşması ve fibrozis</li>
+                            <li>Pulmoner vasküler rezistansta artış</li>
+                            <li>Sağ ventrikülde hipertrofi ve genişleme</li>
+                            <li>Sonuç: Sağ kalp yetmezliği</li>
+                        </ul>
+
+                        <h4>3. Glomerulonefrit (İmmunolojik)</h4>
+                        <ul>
+                            <li>Parazit antijeni + host antikoru = immun kompleks oluşumu</li>
+                            <li>Kompleks glomerülüslere yerleşir</li>
+                            <li>Glomerulonefrit ve böbrek yetmezliği</li>
+                            <li>Proteinüri ve hipoproteinemia</li>
+                        </ul>
+
+                        <h4>4. Endokardit (Septal)</h4>
+                        <ul>
+                            <li>Solucanlar atrial septa penetrasyon yapabilir</li>
+                            <li>Türberanslokattan hemorajiler</li>
+                            <li>Endokardit gelişimi</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Klinik Bulgular</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aşama</th>
+                            <th>Bulgular</th>
+                            <th>Araştırma Bulguları</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Erken (1-6 ay)</strong></td>
+                            <td>Az veya hiçbir bulgu (asematik)</td>
+                            <td>Normali</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Orta (6-12 ay)</strong></td>
+                            <td>Öksürük, dyspnea, egzersiz intoleransı</td>
+                            <td>Kalp bulguları, pulmoner değişiklikler</td>
+                        </tr>
+                        <tr>
+                            <td><strong>İleri (>1 yıl)</strong></td>
+                            <td>Klinik kalp yetmezliği, ödöm, asites, dispnea (istirahat bile), sinkop</td>
+                            <td>Kardiyomegali, pulmoner edöm, proteinüri</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Tanı</h3>
+                <ul>
+                    <li><strong>Microfilaria Tespiti:</strong> Kan filtrasyonu, Knott testi (sensitivite %80-90)</li>
+                    <li><strong>Antijen Testi (Seroloji):</strong> ELISA - yetişkin dişi antijeni tespiti (daha sensitif)</li>
+                    <li><strong>Ekokardiografi:</strong> Solucanları sağ atriummda görselleştirmek</li>
+                    <li><strong>Radyoloji:</strong> Pulmoner arter genişlemesi, kardiyomegali</li>
+                </ul>
+
+                <h3>Tedavi</h3>
+                <div class="warning-box">
+                    <strong>Adulticide Tedavisi Direkt Ölümcül Sonuç Yaratabilir!</strong> Solucanların ölümü emboli, vasküler tıkanıklık ve endotoksemi riski oluşturur.
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>İlaç</th>
+                            <th>Mekanizması</th>
+                            <th>Doz</th>
+                            <th>Notlar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Thiacetarsamide</strong></td>
+                            <td>Yetişkinleri öldürür (arsenik)</td>
+                            <td>2.2 mg/kg IV x 2 / gün x 2 gün</td>
+                            <td>Hepatotoxic, Risk Yüksek</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Melarsomine</strong></td>
+                            <td>Yetişkinleri öldürür</td>
+                            <td>2.5 mg/kg IM x 2 / gün</td>
+                            <td>Daha güvenli, tercih edilen</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ivermectin</strong></td>
+                            <td>Microfilariae öldürür</td>
+                            <td>50 mcg/kg IV veya SC</td>
+                            <td>Yetişkinleri etkilemez</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Prevensyon (ÇOK ÖNEMLİ)</h3>
+                <ul>
+                    <li><strong>Profilaktik Tedavi:</strong> Ivermectin aylık (risq bölgesi)</li>
+                    <li><strong>Doramectin, Selamectin:</strong> Aylık aplikasyon</li>
+                    <li><strong>Sivrisinekten Koruma:</strong> Screen, repellent, klimatize ortamda tutma</li>
+                    <li><strong>Yıllık Testler:</strong> Antijen taraması</li>
+                </ul>
+
+                <h2>2.6 UNCINARIA STENOCEPHALA - Köpek Ankilostomlu (Hook Worm)</h2>
+                <div class="card">
+                    <h4>Hızlı Özet</h4>
+                    <ul>
+                        <li><strong>Habitat:</strong> Köpek ince bağırsakları (özellikle duodenum)</li>
+                        <li><strong>Boyut:</strong> 6-10 mm, sarı-renkli</li>
+                        <li><strong>Morfoloji:</strong> Anterior kısmı koçbaşı gibi kıvrık (hooked)</li>
+                        <li><strong>Enfeksiyonun Yolu:</strong> Larva kutvanlı penetrasyon (transkutan)</li>
+                        <li><strong>Bulgu:</strong> Anemi (Kan emici), soluk mukozalar, kat kilo kaybı</li>
+                        <li><strong>Tanı:</strong> Dışkı koproloji (yumurta flotasyonu)</li>
+                        <li><strong>Tedavi:</strong> Levamisol, Ivermectin, Fenbendazol</li>
+                    </ul>
+                </div>
+
+                <h2>2.7 TRICHURIS VULPIS - Kırbaç Solucanı</h2>
+                <div class="card">
+                    <h4>Hızlı Özet</h4>
+                    <ul>
+                        <li><strong>Habitat:</strong> Köpek kalın bağırsakları ve sekum</li>
+                        <li><strong>Morfoloji:</strong> "Kırbaç" şekli - ince anterior, kalın posterior</li>
+                        <li><strong>Boyut:</strong> 45-75 mm</li>
+                        <li><strong>Yaşam Döngüsü:</strong> Direkt</li>
+                        <li><strong>Enfeksiyonun Yolu:</strong> Enfektif yumurta ingesti</li>
+                        <li><strong>Bulgu:</strong> İshal (müköz-kanlı), tenesmus, anemi</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- CESTODLAR -->
+            <div id="cestodes" class="content-section">
+                <h1>Cestodlar (Şerit Solucanlar)</h1>
+                <p class="subtitle">Ara Konakla Bulaş Gören Tapewormlar</p>
+
+                <h2>3.1 Cestodaların Genel Özellikleri</h2>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>🔬 Yapı</h4>
+                        <ul>
+                            <li>Segmentli yapı (Proglottidler)</li>
+                            <li>Skoleks (baş) + boyun + proglottidler</li>
+                            <li>Hermafrodit (erkek + dişi organ aynı kişide)</li>
+                            <li>Absorpsiyon yoluyla beslenme</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🧬 Yaşam Döngüsü</h4>
+                        <ul>
+                            <li>HER ZAMAN İndirekt (ara konak gerekli)</li>
+                            <li>Yumurta → Coracidia/Hexacanth → Larva (Cysticercus vb.)</li>
+                            <li>Ara konakta gelişimi tamamlar</li>
+                            <li>Son konakta yetişkinleşir</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>⚙️ Reprodüksiyon</h4>
+                        <ul>
+                            <li>Hermafrodit olup kendileriyle çiftleşebilir</li>
+                            <li>Her proglottidde erkek ve dişi organlar</li>
+                            <li>Posterior proglottid yumurta dolu (gravid segment)</li>
+                            <li>Yumurta dışkıyla yayılır</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>3.2 DİPYLİDİUM CANINUM - Bit Paraziti (DETAYLI)</h2>
+                <div class="card important">
+                    <h4>Sınıflandırma</h4>
+                    <p><strong>Phylum:</strong> Platyhelminthes | <strong>Sınıf:</strong> Cestoda | <strong>Aile:</strong> Dipylidiidae | <strong>Tür:</strong> D. caninum</p>
+                </div>
+
+                <h3>Genel Özellikleri</h3>
+                <ul>
+                    <li>Köpek, kedi ve insanlara enfekte olur</li>
+                    <li>Ince bağırsaklara yerleşir</li>
+                    <li><strong>Boyut:</strong> 15-60 cm (çoğunlukla 25 cm)</li>
+                    <li><strong>Görünüş:</strong> Hıyar tanesine benzer (Cucumerine appearance)</li>
+                    <li>Gravid proglottidler dışkıyla çıkar (canlı, hareket eden)</li>
+                </ul>
+
+                <h3>Yaşam Döngüsü (ÇOK ÖNEMLİ)</h3>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Dipylidium Yaşam Döngüsünün Tüm Aşamaları</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Aşama 1: Gravid Proglottid Çıkması</h4>
+                        <ul>
+                            <li>Yetişkin tapeworm ince bağırsakta kalmaktadır</li>
+                            <li>Posterior proglottidler (gravid) denetim kaybederek dışkı yoluyla çıkar</li>
+                            <li>Bu proglottidler canlı ve hareket eder (anüste kaşıntı yaratır)</li>
+                            <li>Dış ortamda yumurta içeriğini boşaltır</li>
+                        </ul>
+
+                        <h4>Aşama 2: Yumurta Paketeleri (Yumurta Grupları)</h4>
+                        <ul>
+                            <li>Proglottidlerden yayılan yumurtalar "yumurta paketi" halinde gruplandırılır</li>
+                            <li>Bu paketler 4-6 hafta dış ortamda canlı kalır</li>
+                            <li>Düşük sıcaklık ve nemlilik uygunsa daha uzun dayanır</li>
+                        </ul>
+
+                        <h4>Aşama 3: Bit Larvasının Ingesti</h4>
+                        <ul>
+                            <li><span class="highlight">Bit larvaları (Ctenocephalides spp.)</span> yumurta paketlerini yer</li>
+                            <li>Ctenocephalides canis ve felis (en yaygın)</li>
+                            <li>Pire larvaları (Pulex irritans) da olabilir</li>
+                            <li>Yumurta paketleri bit laravası sindirim sisteminde yol alır</li>
+                        </ul>
+
+                        <h4>Aşama 4: Bit Larvasında Larval Gelişim (Ara Konakta)</h4>
+                        <ul>
+                            <li>Yumurta Diplydium → Diplydium larva (Cysticercoid form) gelişir</li>
+                            <li>Bu cysticercoid larva, bit larvasının hemocele'sinde yerleşir</li>
+                            <li>Bit larvavasının pupae ve erişkin aşamaya geçmesi sırasında da kalmaya devam eder</li>
+                            <li>Bit erişkine dönüştüğünde, cysticercoid larva da enfektif hale gelir</li>
+                        </ul>
+
+                        <h4>Aşama 5: Enfekte Bitin Köpek Tarafından Yutulması</h4>
+                        <ul>
+                            <li>Köpek bit ısırılmak sırasında veya grooming sırasında enfekte biti çiğneyebilir</li>
+                            <li>Cysticercoid larva köpek ince bağırsakına geçer</li>
+                            <li>Bu, enfeksiyonun başlanğıcıdır</li>
+                        </ul>
+
+                        <h4>Aşama 6: Ince Bağırsakta Yetişkinleşme</h4>
+                        <ul>
+                            <li>Cysticercoid larva köpek ince bağırsakında yetişkinleşir</li>
+                            <li>Skoleks mukozaya bağlanır (adezyonla)</li>
+                            <li>Yetişkin tapeworm oluşur (2-3 hafta)</li>
+                            <li>Proglottidler oluşmaya başlar (büyümeye devam eder)</li>
+                        </ul>
+
+                        <h4>Aşama 7: Yumurta Çıkması ve Döngünün Tekrarı</h4>
+                        <ul>
+                            <li>Gravid proglottidler dışkıyla atılır</li>
+                            <li>Yeni bit larvaları yumurta paketini yutarak döngü baştan başlar</li>
+                            <li>Tüm yaşam döngüsü: 2-3 hafta</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Konakları ve Vektörleri</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Konak/Vektör Türü</th>
+                            <th>Tanımı</th>
+                            <th>Örnek</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Son Konak</strong></td>
+                            <td>Yetişkin tapeworm'u barındıran</td>
+                            <td>Köpek, kedi, (nadir) insan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ara Konak (Vektör)</strong></td>
+                            <td>Larval gelişimin yer aldığı</td>
+                            <td>Ctenocephalides bit larvaları</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ara Konak (Alternatif)</strong></td>
+                            <td>İstemsiz ara konak</td>
+                            <td>Pulex irritans (pire) larvaları</td>
+                        </tr>
+                        <tr>
+                            <td><strong>İstemsiz Konaklar</strong></td>
+                            <td>Nadir olarak enfekte olur</td>
+                            <td>İnsanlar (özellikle çocuklar bit yutarsa)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Klinik Bulgular</h3>
+                <ul>
+                    <li><strong>Lokal Bulgular (Anüs Yakını):</strong> Anüste kaşıntı (pruritus), irritasyon, "bottom scooting" davranışı</li>
+                    <li><strong>Dışkıda Bulgular:</strong> Dışkıda canlı, hareket eden proglottidler görülür (en karakteristik bulgu)</li>
+                    <li><strong>Genel Bulgular:</strong> Hafif ishal, mukosal enflamasyona bağlı çölyak ağrısı</li>
+                    <li><strong>Yaşam Döngüsü Uzunluğu:</strong> Hafif enfeksiyonda asemptomatik olabilir</li>
+                </ul>
+
+                <h3>Tanı</h3>
+                <ul>
+                    <li><strong>Klinik Muayene:</strong> Sahibinin anüs çevresinde hareket eden parçacık (proglottid) görmesi</li>
+                    <li><strong>Dışkı Muayenesi:</strong> Koproloji (yumurta paketleri görülür, motil proglottidler nadiren)</li>
+                    <li><strong>Seroloji:</strong> Nadir kullanılır</li>
+                </ul>
+
+                <h3>Tedavi</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>İlaç</th>
+                            <th>Doz (Köpek)</th>
+                            <th>Mekanizması</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Praziquantel</strong></td>
+                            <td>5-10 mg/kg (IM/IV) veya 10-15 mg/kg (PO)</td>
+                            <td>Ca++ kanal blokajı - tapeworm paralizi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Epsiprantel</strong></td>
+                            <td>2.75 mg/kg (PO)</td>
+                            <td>Asetilkolinnin blokajı</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Niclosamide</strong></td>
+                            <td>100-150 mg/kg (PO)</td>
+                            <td>Oksidatif fosforilasyonun blokajı</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fenbendazol</strong></td>
+                            <td>50 mg/kg x 3 gün</td>
+                            <td>Microtubule polymerizasyonun blokajı</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Prevensyon</h3>
+                <div class="warning-box">
+                    <strong>ÇOK ÖNEMLİ:</strong> Bit kontrolü olmadan Dipylidium kontrolü olamaz! Regular acaricide (bit öldürücü) uygulaması ve çevre temizliği esastır.
+                </div>
+
+                <ul>
+                    <li><strong>Etkili Bit Kontrolü:</strong> Topical spot-on (fipronil, imidacloprid), oral tablet (spinosad), krylar</li>
+                    <li><strong>Çevre Temizliği:</strong> Uyku yerlerinin temizliği, çarşaflar sık değiştirilmesi</li>
+                    <li><strong>Çiftlik Yönetimi:</strong> Hayvan yoğunluğu azaltılması, temizlik standartları</li>
+                    <li><strong>Mevsimsel Tedavi:</strong> Bit riski yüksek dönemlerde (bahar-yaz) yoğun kontrol</li>
+                </ul>
+
+                <h2>3.3 MONEZIA EXPANSA - Ruminant Tape Wormu</h2>
+                <div class="card">
+                    <h4>Hızlı Özet</h4>
+                    <ul>
+                        <li><strong>Konağı:</strong> Sığır, koyun, keçi</li>
+                        <li><strong>Ara Konak:</strong> Oribatid Akarlar (üst otlarda yaşayan milebig)</li>
+                        <li><strong>Habitat:</strong> İnce bağırsaklar</li>
+                        <li><strong>Boyut:</strong> 1-10 metre (çok uzun)</li>
+                        <li><strong>Enfeksiyonun Yolu:</strong> Taze ot yeme sırasında enfekte akarları yutma</li>
+                        <li><strong>Bulgular:</strong> Hafif ishal, büyüme geriliği (ağır enfeksiyonda)</li>
+                        <li><strong>Tedavi:</strong> Praziquantel, Niclosamide</li>
+                    </ul>
+                </div>
+
+                <h2>3.4 TAENIA SPP. - Kasaplık Hayvan Tapewormları</h2>
+                <div class="card">
+                    <h4>Hızlı Özet</h4>
+                    <ul>
+                        <li><strong>Son Konak:</strong> Köpek, kedi, insan</li>
+                        <li><strong>Ara Konaklar:</strong> Sığır (T. saginata), Domuz (T. solium)</li>
+                        <li><strong>Enfeksiyonun Yolu:</strong> İnfekte (systicercus) içeren ham veya az pişmiş et</li>
+                        <li><strong>Klinik Bulgu:</strong> Hafif olup genellikle asemptomatik</li>
+                        <li><strong>Zoonoz Önem:</strong> İnsan infeksiyonu (beef/pork tapeworm)</li>
+                    </ul>
+                </div>
+
+                <h2>3.5 ECHINOCOCCUS - Hidatid Sistik Paraziti</h2>
+                <div class="card important">
+                    <h4>ÇOK ÖNEMLİ ZOONOZ PARAZIT</h4>
+                    <ul>
+                        <li><strong>Son Konak:</strong> Köpek (çoğunlukla), kedi</li>
+                        <li><strong>Ara Konaklar:</strong> Koyun, sığır, domuz, insan</li>
+                        <li><strong>Larval Formu:</strong> Hidatid Kist (organında kist)</li>
+                        <li><strong>İnsan Enfeksiyonu:</strong> Çok ciddi (karaciğer, akciğer, beyin - kist)</li>
+                        <li><strong>Köpeklerin Tedavisi:</strong> Praziquantel</li>
+                        <li><strong>Prevensyon:</strong> Enfekte hayvan organlarını köpeklere vermeyin</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- TREMATODLAR -->
+            <div id="trematodes" class="content-section">
+                <h1>Trematodlar (Yaprak Solucanlar)</h1>
+                <p class="subtitle">Su-Bağımlı Yaşam Döngüsüne Sahip Parazitler</p>
+
+                <h2>4.1 Trematodaların Genel Özellikleri</h2>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>🔬 Morfoloji</h4>
+                        <ul>
+                            <li>Düz, yapraklı görünüş</li>
+                            <li>Ventral & dorsal yüzey</li>
+                            <li>Oral ve ventral emme diski</li>
+                            <li>Hermafrodit (çoğunluk)</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🌊 Yaşam Döngüsü</h4>
+                        <ul>
+                            <li>İndirekt (ara konakla)</li>
+                            <li>Su salyangozlarında gelişir</li>
+                            <li>Yumurta → Miracidia → Sporocysts → Rediae → Cercaria → Metacercaria</li>
+                            <li>Son konakta yetişkinleşir</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>⚙️ Özellikler</h4>
+                        <ul>
+                            <li>Çoğu hermafrodit (Schistosoma hariç)</li>
+                            <li>Kas suction disklerine sahip</li>
+                            <li>Phasma (genit busu)</li>
+                            <li>Tüm işler hemocele'de yapılır</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>4.2 FASCIOLA HEPATICA - Karaciğer Solucanı</h2>
+                <div class="card important">
+                    <h4>Sınıflandırma</h4>
+                    <p><strong>Phylum:</strong> Platyhelminthes | <strong>Sınıf:</strong> Trematoda | <strong>Aile:</strong> Fasciolidae | <strong>Tür:</strong> F. hepatica</p>
+                </div>
+
+                <h3>Genel Özellikleri</h3>
+                <ul>
+                    <li>Ruminantlar (sığır, koyun), domuz enfekte olur</li>
+                    <li><strong>Habitat:</strong> Karaciğer bilyer kanalları (biliyer sistem)</li>
+                    <li><strong>Boyut:</strong> 20-30 mm length, yapraklı görünüş</li>
+                    <li><strong>Yaşam Döngüsü:</strong> Su bağımlı (indirekt)</li>
+                    <li>Zoonoz (insan nadir enfekte olur - tercihan Fasciola gigantica ile)</li>
+                </ul>
+
+                <h3>Yaşam Döngüsü (ÇOK ÖNEMLİ)</h3>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Fasciola Yaşam Döngüsünün Tüm Aşamaları</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Aşama 1: Yetişkin → Yumurta (Ruminantta)</h4>
+                        <ul>
+                            <li>Yetişkin Fasciola karaciğer bilyer kanallarında yerleşir</li>
+                            <li>Günde 20.000-25.000 yumurta üretir (hatta çok!)</li>
+                            <li>Yumurtalar dışkı yoluyla ruminant vücudundan çıkar</li>
+                            <li>Yumurta operküler (kapaklı)</li>
+                        </ul>
+
+                        <h4>Aşama 2: Dış Ortamda Yumurtanın Embriyonlaşması</h4>
+                        <ul>
+                            <li>Yumurta dış ortamda (su ürünlerinde) 9-15 gün embriyonlaşır</li>
+                            <li>Su ve nemlilik gerekli</li>
+                            <li>Operküle patlayarak miracidia (serbest yüzüşen larva) çıkar</li>
+                        </ul>
+
+                        <h4>Aşama 3: Miracidium Su Salyangozlarını Bulur</h4>
+                        <ul>
+                            <li>Miracidia su ürünlerinde 24 saat canlı kalır</li>
+                            <li><span class="highlight">Ara Konak: Limnaea truncatula (su salyangozları)</span> - çok özeldir</li>
+                            <li>Miracidia salyangozun tenukuler doku (kaslar) içine penetrasyon yapar</li>
+                            <li>Penetrasyon oldukça belki enzimler üretir</li>
+                        </ul>
+
+                        <h4>Aşama 4: Su Salyangozlarında Larval Gelişim</h4>
+                        <ul>
+                            <li><strong>Miracidia → Sporocyst (1. kuşak):</strong> 2-3 hafta, rediae üretir</li>
+                            <li><strong>Sporocyst → Redia (2. ve 3. kuşak):</strong> Rediae cercaria üretir (bitmişte yüzlercesi)</li>
+                            <li><strong>Redia → Cercaria:</strong> Serbest yüzüşen larva (kuyruk ve gözleri var)</li>
+                            <li>Salyangozdan çıkan cercaria suya yayılır</li>
+                            <li>Tüm dönem: 4-7 hafta</li>
+                        </ul>
+
+                        <h4>Aşama 5: Cercaria'nın Metacercaria'ya Dönüşmesi (Su Bitkilerinde)</h4>
+                        <ul>
+                            <li>Cercaria serbest şekilde su ürünlerinde yüzmeye devam eder</li>
+                            <li>Su bitkileri üzerinde uyutmak (encyst) taşındığında, metacercaria olur</li>
+                            <li>Metacercaria çok dayanıklı form olur (aylarıncacanlı)</li>
+                            <li>Bu enfektif aşamadır</li>
+                        </ul>
+
+                        <h4>Aşama 6: Ruminant Enfeksiyonu (Taze Ot Yeme)</h4>
+                        <ul>
+                            <li>Ruminantlar su bitkileri veya çimen yediklerinde metacercaria ingesti olur</li>
+                            <li>Çölyak penetrasyon ve migration başlar</li>
+                            <li>Ince bağırsak epiteli yapsına girenler (larval migrasyon)</li>
+                        </ul>
+
+                        <h4>Aşama 7: Karaciğere Migrasyon (Larval Göçü)</h4>
+                        <ul>
+                            <li>Penetrasyon larvaları (immature) karaciğer kapsülüne işleme kez göçer</li>
+                            <li>Bu migrasyon patojenik (makroskopik kanama, tıkanma)</li>
+                            <li>Karaciğer parankiminde 6 haftalık göçü</li>
+                            <li>Bilyer kanallara ulaşıp yetişkinleşir</li>
+                        </ul>
+
+                        <h4>Aşama 8: Bilyer Kanallarında Yetişkinleşme</h4>
+                        <ul>
+                            <li>İmmature → Yetişkin (toplam 12 hafta post-enfeksiyon)</li>
+                            <li>Yumurta üretimine başlasını</li>
+                            <li>Döngü baştan başlar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Konaklar</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Konak Türü</th>
+                            <th>Tanımı</th>
+                            <th>Örnek</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Son Konak</strong></td>
+                            <td>Yetişkin parazit</td>
+                            <td>Sığır, koyun, domuz, insan (nadir)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ara Konak (Spesifik)</strong></td>
+                            <td>Larval gelişim (biyolojik gerekli)</td>
+                            <td>Limnaea truncatula (su salyangozları)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Şans Konakları</strong></td>
+                            <td>Metacercaria içeren bitkileri yerse</td>
+                            <td>Tavşan, domuz, insan</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Enfeksiyon Epidemiyolojisi</h3>
+                <ul>
+                    <li><strong>Mevsim:</strong> Bahar ve yaz (ılık ve nemli)</li>
+                    <li><strong>Coğrafya:</strong> Su ürünleri olan bölgeler (ıslak çayırlar)</li>
+                    <li><strong>Risk Faktörü:</strong> Meraya çıkma, suya yakın beslenme</li>
+                    <li><strong>Klimatik Şartlar:</strong> 10°C ve üstü sıcaklık (salyangozların aktivitesi)</li>
+                </ul>
+
+                <h3>Patofiziyoloji - Üç Aşama</h3>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Fasciolosis'in Hastalık Oluşturma Aşamaları</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>AŞama 1: AKUT FAZA (Penetrasyon ve Migrasyon - 3-4 Hafta)</h4>
+                        <p><strong>Ne Olur?</strong> Metacercaria ince bağırsak epiteline penetrasyon yapar ve karaciğere göç eder.</p>
+                        <p><strong>Bulgular:</strong></p>
+                        <ul>
+                            <li>Karaciğer parankiminde kanama (makroskopik)</li>
+                            <li>Peritonitis (karın yangısı)</li>
+                            <li>Ağır hastalık bulguları</li>
+                            <li>Anemia (kanamadan)</li>
+                            <li>Hipoproteinemia (protein kaybı)</li>
+                            <li>Hepatomegali</li>
+                        </ul>
+
+                        <h4>AŞama 2: SUBAKUT (Bilyer Kanal İnfiltrasyon - 4-12 Hafta)</h4>
+                        <p><strong>Ne Olur?</strong> Larva bilyer kanallara itinat ederek kanalları tıkar ve yangı oluştur.</p>
+                        <p><strong>Bulgular:</strong></p>
+                        <ul>
+                            <li>Bilyer kanalların tıkanması</li>
+                            <li>Kolangiiti (kanal yangısı)</li>
+                            <li>Karaciğer yetmezliği bulguları</li>
+                            <li>Sarılık (bilier obstrüksiyon)</li>
+                        </ul>
+
+                        <h4>AŞama 3: KRONİK FAZA (Yetişkin Yaşam - Kroniksiz)</h4>
+                        <p><strong>Ne Olur?</strong> Yetişkin solucanlar bilyer kanallarda yerleşir ve yumurta üretir.</p>
+                        <p><strong>Bulgular:</strong></p>
+                        <ul>
+                            <li>Bilyer kanal dilatasyon (genişleme)</li>
+                            <li>Fibrosis (fibros harabiyet)</li>
+                            <li>Kronik hepatitis</li>
+                            <li>Kilo kaybı, büyüme geriliği</li>
+                            <li>Kronik anemia</li>
+                            <li>Hipoproteinemia ve ödöm</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Klinik Bulgular</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Faza</th>
+                            <th>Dönem</th>
+                            <th>Sistemik Bulgular</th>
+                            <th>Laboratuvar Bulguları</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Akut</strong></td>
+                            <td>Hafta 3-4</td>
+                            <td>Anorexia, letarji, ağır hastalık, ishal, ateş</td>
+                            <td>Anemia, hipoproteinemia, hepatomegali</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Subakut</strong></td>
+                            <td>Hafta 4-12</td>
+                            <td>İshal (kanlı olabilir), kilo kaybı, zayıflık, sarılık</td>
+                            <td>Hiperbilirubinemia, serum protein azalması</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kronik</strong></td>
+                            <td>Aylar</td>
+                            <td>Kronik kilo kaybı, büyüme geriliği, yüksek ölüm oranı</td>
+                            <td>Kronik anemia, hipoalbuminemia, ödöm</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Tanı</h3>
+                <ul>
+                    <li><strong>Akut Faza:</strong> Yumurta henüz dışkıda çıkmamıştır (klinikal şüphe, laboratuvar testler - biyokimya)</li>
+                    <li><strong>Kronik Faza:</strong> Dışkı koprolojisi (yumurta flotasyonu) - Fasciola yumurtaları karakteristik (operküle)</li>
+                    <li><strong>Seroloji:</strong> ELISA - Fasciolosa antikoru tespiti</li>
+                    <li><strong>İmaging:</strong> Ultrasound veya CT - karaciğer lezyon</li>
+                </ul>
+
+                <h3>Tedavi</h3>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Fasciola Tedavisi İçin Kullanılan İlaçlar (ÇOK ÖNEMLİ)</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>İlaç</th>
+                                    <th>Hedef Dönem</th>
+                                    <th>Doz (Sığır)</th>
+                                    <th>Mekanizması</th>
+                                    <th>Kullanım Zamanı</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Trichlorfendazol</strong></td>
+                                    <td>Tüm dönemler</td>
+                                    <td>10-15 mg/kg (PO)</td>
+                                    <td>Mitokondrial blokaj - geniş spektrumlu</td>
+                                    <td>Tercih edilen (akut + kronik)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ivermectin</strong></td>
+                                    <td>Erken dönem larva</td>
+                                    <td>0.2 mg/kg (SC/IM)</td>
+                                    <td>GABA agonisti</td>
+                                    <td>Akut faza (hafta 1-2) en etkili</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Doramectin</strong></td>
+                                    <td>Erken dönem larva</td>
+                                    <td>0.2 mg/kg (SC/IM)</td>
+                                    <td>GABA agonisti</td>
+                                    <td>Akut faza en etkili</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Diamphenethide</strong></td>
+                                    <td>Yetişkin & immature</td>
+                                    <td>Varyükleri</td>
+                                    <td>Antihelmintik</td>
+                                    <td>Dış ülkelerde tercih (bazı ülkelerde yasaklı)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Closantel</strong></td>
+                                    <td>Yetişkin</td>
+                                    <td>10-15 mg/kg (PO)</td>
+                                    <td>Antiparazitik</td>
+                                    <td>Kronik faza uygun</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Rafoksanid</strong></td>
+                                    <td>Yetişkin & immature</td>
+                                    <td>5-10 mg/kg (IV/IM)</td>
+                                    <td>Proteinler blokaj</td>
+                                    <td>Tercih edilebilir</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>İlaç Seçimi Stratejisi</h4>
+                        <p><strong>Akut Faza (Hafta 3-4):</strong> İvermectin veya Doramectin (erken larva etkinliği)</p>
+                        <p><strong>Subakut/Kronik Faza (Hafta 4+):</strong> Trichlorfendazol (geniş spektrumlu)</p>
+                        <p><strong>İdeal Protokol:</strong> Ivermectin (hafta 1) + Trichlorfendazol (hafta 3-4) kombinasyonu</p>
+                    </div>
+                </div>
+
+                <h3>Prevensyon ve Kontrol</h3>
+                <ul>
+                    <li><strong>Suya Yakın Alanlardan Uzaklaştırma:</strong> Özellikle bahar-yaz'da ıslak çayırlardan uzak tutma</li>
+                    <li><strong>Mevsimsel Tedavi:</strong> Akut enfeksiyon riski döneminden sonra (7-8 hafta) ivermectin, ardından trichlorfendazol</li>
+                    <li><strong>Su Yönetimi:</strong> Çiftlikte salyangoz ortamını azaltma (su dreleynesi)</li>
+                    <li><strong>Dışkı Kontrol:</strong> Hayvan dışkısının su kaynaklarına kontaminasyonu önleme</li>
+                    <li><strong>Rotasyon Otlatması:</strong> Enfekte pasturdan 6+ hafta uzaklaştırma</li>
+                </ul>
+
+                <h2>4.3 SCHISTOSOMA SPP. - Kan Solucanları</h2>
+                <div class="card important">
+                    <h4>ÖZEL ÖZELLİKLERİ OLAN VE SORULARDA ÇOK YANLIŞ YAPILAN PARAZIT</h4>
+                    <p><strong>Phylum:</strong> Platyhelminthes | <strong>Sınıf:</strong> Trematoda | <strong>Aile:</strong> Schistosomatidae</p>
+                </div>
+
+                <h3>Genel Özellikleri</h3>
+                <ul>
+                    <li><strong>Cinsiyet Ayrı:</strong> Dişi ve erkek bireyleri ayrıdır (HERMAFRODİT DEĞİLDİR!)</li>
+                    <li>Erkek bireyi dişi birey ile "copulation canal" içinde çiftleşir</li>
+                    <li>Mesenteyal venler ve portal ven sisteminde yaşar (karara değil safra kanalında!)</li>
+                    <li>Insanlarda ürojenital enfeksiyon (Schistosoma haematobium)</li>
+                    <li>Zoonoz önem (su ile kontaminasyon riski yüksek)</li>
+                </ul>
+
+                <h3>Yaşam Döngüsü (Fasciola'dan FARKLı)</h3>
+                <ul>
+                    <li><strong>Yumurta:</strong> Mesenteyal venlerde → feces/urine yoluyla dışarı → su</li>
+                    <li><strong>Miracidia:</strong> Su salyangozlarına penetrasyon (spesifik türleri)</li>
+                    <li><strong>Larval Gelişim:</strong> Salyangozda (sporıcyst, cercaria)</li>
+                    <li><strong>Cercaria:</strong> Sudan direkt transkutan penetrasyon (Fasciola'da metacercaria gibi bitkilere bağlanmaz)</li>
+                    <li><strong>Yetişkinleşme:</strong> Mesenteyal venlerde</li>
+                </ul>
+
+                <h3>KLİNİK ÖNEMLİ SORULAR</h3>
+                <div class="warning-box">
+                    <strong>SORU SIKLIKLA YAPILAN HATA:</strong> "Schistosoma erişkinleri safra kanallarında bulunur" ❌
+                    <br><strong>DOĞRU CEVAP:</strong> Mesenteyal venler, portal ven sistemi, bazen akciğun damarları ✅
+                </div>
+
+                <div class="warning-box">
+                    <strong>DİĞER HATALAR:</strong>
+                    <br>❌ "Yumurtaları kapaksız değil" → Kapaksız DOĞRU (operküle değil)
+                    <br>❌ "Gelişmesi direkt" → İndirekt DOĞRU (su salyangozları ara konak)
+                    <br>❌ "Hermafrodit" → Dişi-erkek ayrı DOĞRU
+                </div>
+
+                <h3>Tedavi</h3>
+                <ul>
+                    <li><strong>Praziquantel:</strong> Birinci seçim (yetişkinleri etkili)</li>
+                    <li><strong>Artemisinin:</strong> Larval dönemlere etkin</li>
+                    <li><strong>Supportif Tedavi:</strong> Enfeksiyonun sekel dengesi (böbrek yetmezliği tedavisi)</li>
+                </ul>
+
+            </div>
+
+            <!-- TANI YÖNTEMLERİ -->
+            <div id="diagnosis" class="content-section">
+                <h1>Helmint Enfeksiyonlarının Tanısı</h1>
+                <p class="subtitle">Laboratorium ve Klinik Yöntemler</p>
+
+                <h2>5.1 Koproloji (Dışkı Muayenesi)</h2>
+                <p>Helmint enfeksiyonlarında en sık kullanılan ve ekonomik tanı yöntemidir.</p>
+
+                <h3>Flotasyon Yöntemi</h3>
+                <div class="card">
+                    <h4>Prensip</h4>
+                    <p>Yumurtalar ve bazı larvaların yoğunluğu, kullanılan flotasyon solüsyonundan daha az olmasından faydalanır. Yumurtalar yüzeye yüzürek görülmeye hale gelir.</p>
+                    
+                    <h4>Malzemeler</h4>
+                    <ul>
+                        <li>Dışkı örneği (2-5 gram)</li>
+                        <li>Flotasyon solüsyonu (NSS, ZnSO4, vb.)</li>
+                        <li>Çökelme potas/tüpü</li>
+                        <li>Elek (mesh 200-400)</li>
+                        <li>Objektif cam, cover glass</li>
+                    </ul>
+
+                    <h4>Teknik</h4>
+                    <ol>
+                        <li>Dışkı örneği (2-5g) + flotasyon solüsyonu (10-15 ml) karışması</li>
+                        <li>Süspansiyon filtreleme (mesh elek ile)</li>
+                        <li>Çökelme tüpüne dolum ve bekletme (15-30 dk)</li>
+                        <li>Yüzey solüsyonu objektif cama transfer</li>
+                        <li>Kapak cam kapatıp mikroskop altında 40x veya 10x ile inceleme</li>
+                    </ol>
+
+                    <h4>Görülebilen Elemanlar</h4>
+                    <ul>
+                        <li>Nematod yumurtaları (Toxocara, Ostertagia, Trichuris, Uncinaria vb.)</li>
+                        <li>Cestod yumurta paketleri (Dipylidium, Monezia vb.)</li>
+                        <li>Trematod yumurtaları (Fasciola, Schistosoma vb.)</li>
+                    </ul>
+                </div>
+
+                <h3>Larva Kültürü</h3>
+                <div class="card">
+                    <h4>Amaç</h4>
+                    <p>Dışkıda yumurta olan nematodları, larval aşamaya kadar geliştirerek morfolojik özellikleriyle tanılanmak (tür ayırımı için).</p>
+                    
+                    <h4>Teknik</h4>
+                    <ul>
+                        <li>Dışkı örneğinin nemli coco-nut sawdust veya bentonite karışması</li>
+                        <li>Uygun sıcaklıkta (22-26°C) 7-10 gün bekleme</li>
+                        <li>L3 larva gelişimi</li>
+                        <li>Larvaların morfoloji özellikleriyle türlendirmesi</li>
+                    </ul>
+
+                    <h4>Avantajları</h4>
+                    <ul>
+                        <li>Gastrointestinal nematodları türlerine göre ayırabilir</li>
+                        <li>Trichostrongylid türlendirmesi</li>
+                        <li>Diyagnostik hassasiyet arttırır</li>
+                    </ul>
+                </div>
+
+                <h2>5.2 Kan Muayeneleri</h2>
+
+                <h3>Microfilariae Tespiti (Dirofilaria İçin)</h3>
+                <ul>
+                    <li><strong>Knott Testi:</strong> Kan filtrasyonu ile microfilariae görüntüleme</li>
+                    <li><strong>Modifiye Knott:</strong> Formol fiksasyonu ile dayanıklılık artışı</li>
+                    <li><strong>Antijen Testi (ELISA):</strong> Yetişkin dişi antijeni tespiti (direkt kan testine göre daha sensitif)</li>
+                </ul>
+
+                <h3>Seroloji</h3>
+                <ul>
+                    <li><strong>ELISA:</strong> Antikorların tespiti (Toxocara, Dirofilaria, Fasciola vb. için)</li>
+                    <li><strong>Western Blotting:</strong> Spesifik antik tayıni</li>
+                    <li><strong>Immunofluorescence:</strong> Doğrudan antijen tespiti</li>
+                </ul>
+
+                <h2>5.3 Biyokimyasal Testler (Ostertagia Tanısı İçin)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test</th>
+                            <th>Normal Değer</th>
+                            <th>Ostertagia'da Değer</th>
+                            <th>Açıklama</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Total Protein</td>
+                            <td>6.5-7.5 g/dL</td>
+                            <td><5 g/dL</td>
+                            <td>Hipoproteinemia</td>
+                        </tr>
+                        <tr>
+                            <td>Albümin</td>
+                            <td>2.5-3.5 g/dL</td>
+                            <td><2.0 g/dL</td>
+                            <td>Hipoalbuminemia (protein kaybı)</td>
+                        </tr>
+                        <tr>
+                            <td>Globulin</td>
+                            <td>3-4 g/dL</td>
+                            <td>Yüksek</td>
+                            <td>A/G oranı ters (immun yanıt)</td>
+                        </tr>
+                        <tr>
+                            <td>Hemoglobin</td>
+                            <td>10-13 g/dL (sığır)</td>
+                            <td><8 g/dL</td>
+                            <td>Anemia</td>
+                        </tr>
+                        <tr>
+                            <td>PCV (Hematokrit)</td>
+                            <td>24-35%</td>
+                            <td><20%</td>
+                            <td>Anemia şiddeti</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>5.4 İmaging Yöntemleri</h2>
+                <ul>
+                    <li><strong>Ultrason:</strong> Karaciğer (Fasciola), kalp (Dirofilaria) lezyonları</li>
+                    <li><strong>X-Ray:</strong> Pulmoner ödöm (Dirofilaria), abdominal tıkanıklık</li>
+                    <li><strong>CT/MRI:</strong> Detaylı lezyon karakterizasyonu</li>
+                    <li><strong>Ekokardiografi:</strong> Kalp solucanı (Dirofilaria) direkt görüntüleme</li>
+                </ul>
+
+                <h2>5.5 Genetik Yöntemler (Gelecek)</h2>
+                <ul>
+                    <li><strong>PCR (Polymerase Chain Reaction):</strong> DNA amplifikasyonu</li>
+                    <li><strong>Real-Time PCR:</strong> Parasite sayısı quantitasyonu</li>
+                    <li><strong>DNA Barcoding:</strong> Tür tanılaması ve filogenezi</li>
+                </ul>
+
+            </div>
+
+            <!-- TEDAVİ İLAÇLARI -->
+            <div id="treatment" class="content-section">
+                <h1>Anthelmintic İlaçlar (Antikels)</h1>
+                <p class="subtitle">Helmint Tedavisinde Kullanılan Farmakoloji</p>
+
+                <h2>6.1 Anthelmintic İlaçların Sınıflandırması</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sınıf</th>
+                            <th>Mekanizması</th>
+                            <th>Etkin Olduğu Parazitler</th>
+                            <th>Örnekler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Benzemidazollar</strong></td>
+                            <td>Mitokondrial glikoz metabolizmasını blokaj</td>
+                            <td>Nematodlar, Cestodlar, Trematodlar</td>
+                            <td>Fenbendazol, Albendazol, Mebendazol</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Imidazolidinon (Tetrahydroimidazol)</strong></td>
+                            <td>Nöromuskuler blokaj (Levamisol benzeri)</td>
+                            <td>Nematodlar (özel olarak)</td>
+                            <td>Levamisol, Pyrantel, Morantel</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Makrosiklik Laktonlar</strong></td>
+                            <td>GABA agonisti (sinaps engeli)</td>
+                            <td>Nematodlar, Milyonlar, İçparazitler</td>
+                            <td>Ivermectin, Doramectin, Moxidectin, Abamectin</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Praziquantel</strong></td>
+                            <td>Ca++ kanalları blokaj</td>
+                            <td>Nematodlar, Cestodlar, Trematodlar</td>
+                            <td>Praziquantel</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Niklosamid</strong></td>
+                            <td>Oksidatif fosforilasyonun blokajı</td>
+                            <td>Cestodlar (başlıca)</td>
+                            <td>Niclosamide</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Organik Arsenik</strong></td>
+                            <td>Tiyol gruplar ile reaktif</td>
+                            <td>Dirofilaria yetişkinleri</td>
+                            <td>Thiacetarsamide, Melarsomine</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>6.2 Spesifik İlaçlar ve Detaylı Özel Özellikleri</h2>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>FENBENDAZOL - Geniş Spektrumlu Benzemidazol</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Özellikleri</h4>
+                        <ul>
+                            <li><strong>Spektrum:</strong> Nematodlar, Cestodlar, Trematodlar</li>
+                            <li><strong>Mekanizması:</strong> Mitokondrial glikoz metabolizmasının blokajı → parasite ATP üretimi engeli</li>
+                            <li><strong>Absorbsiyon:</strong> Oral yoldan iyi absorbe, gıda ile absorbsiyonu artış</li>
+                            <li><strong>Distribütüsyon:</strong> Karaciğer, böbrek, yağ dokusuna birikme</li>
+                            <li><strong>Metabolizm:</strong> Hepatik S-oksidizasyon</li>
+                            <li><strong>Eliminasyon:</strong> Feces ve urine yoluyla</li>
+                        </ul>
+
+                        <h4>Doza Göre Etkinlik</h4>
+                        <ul>
+                            <li><strong>50 mg/kg x 3 gün:</strong> Çoğu helmint</li>
+                            <li><strong>75 mg/kg x 3 gün:</strong> Fasciolaosis (özellikle erken dönem)</li>
+                            <li><strong>Ketozis (denetimi):</strong> Nematodlar için daha etkili</li>
+                        </ul>
+
+                        <h4>Yan Etkiler</h4>
+                        <ul>
+                            <li>Düşük toksisidyi (insanlarda kullanılan en güvenli)</li>
+                            <li>Nadir gastrointestinal bulgular</li>
+                            <li>Gebelikte Teratojenik olabilir (özellikle Q1-Q3)</li>
+                        </ul>
+
+                        <h4>Kullanım Alanları</h4>
+                        <ul>
+                            <li>Yavrular (güvenli)</li>
+                            <li>Süt vermelerdeki hayvanlarda</li>
+                            <li>Graz hayvanlarında (rotasyon tedavisi)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>İVERMECTİN - Makrosiklik Lakton (Çok Popüler)</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Özellikleri</h4>
+                        <ul>
+                            <li><strong>Spektrum:</strong> Nematodlar, Arthropodlar (kene, pire, değil testinin), Microfilariae</li>
+                            <li><strong>Mekanizması:</strong> GABA agonisti → hiperpolarizasyon → otonomik blokaj → paraliz</li>
+                            <li><strong>Absorbsiyon:</strong> IM veya SC yolundan daha iyi (şişman dokulara lipofilik dağılım)</li>
+                            <li><strong>Eliminasyon:</strong> Uzun yarı ömür (17-35 gün) → profilaktik etkisi</li>
+                        </ul>
+
+                        <h4>Doza Göre Kullanım</h4>
+                        <ul>
+                            <li><strong>0.2 mg/kg (SC/IM):</strong> Helmintler ve endo/ektoparazitler</li>
+                            <li><strong>50 mcg/kg:</strong> Dirofilaria profilaski</li>
+                            <li><strong>Toplam 4-6 hafta sonra tekrarı:</strong> Optimal koruma</li>
+                        </ul>
+
+                        <h4>Avantajları</h4>
+                        <ul>
+                            <li>Geniş spektrum (iç+dış parazitler)</li>
+                            <li>Uzun profilaktik etki</li>
+                            <li>Növelot gösterilmemiş (insan kültürü)</li>
+                            <li>Tek doz yeterli</li>
+                        </ul>
+
+                        <h4>Kısıtlamalar</h4>
+                        <ul>
+                            <li>Collie türü köpeklerde (MDR1 mutasyon) > 0.2 mg/kg ÖZELLİKLE KAÇINILMALI</li>
+                            <li>Cestodlara düşük etkinlik (özellikle Monezia)</li>
+                            <li>Gebelik ve emzirme döneminde dikkatli kullanım</li>
+                        </ul>
+
+                        <h4>Yan Etkiler</h4>
+                        <ul>
+                            <li>Collie'lerde nörotoksisite (ateş, koordinasyon kaybı, tremor)</li>
+                            <li>Overdose → GABA overdrive (fatal olabilir)</li>
+                            <li>Nychoderm ve dermis kalınlığında etkinlik vardır (sarcoptic mange)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>PRAZIQUANTEL - Geniş Spektrumlu (Nematod + Cestod + Trematod)</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Özellikleri</h4>
+                        <ul>
+                            <li><strong>Spektrum:</strong> Toxocara, Dipylidium, Fasciola (tüm sınıflar!)</li>
+                            <li><strong>Mekanizması:</strong> Ca++ kanallarını blokaj → paraliz → ölüm</li>
+                            <li><strong>Absorbsiyon:</strong> Lipid yoğun ortamda daha iyi (gıda ile al)</li>
+                            <li><strong>Penetrasyon:</strong> Kan beyin bariyerini geçer (nöroparazitler için uygun)</li>
+                        </ul>
+
+                        <h4>Doza Göre Kullanım</h4>
+                        <ul>
+                            <li><strong>PO: 10-15 mg/kg (tek doz)</strong> - Nematodlar, Cestodlar</li>
+                            <li><strong>IV/IM: 5-10 mg/kg</strong> - Hızlı etki gerekiyorsa</li>
+                            <li><strong>Tekrarlı Tedavi:</strong> 3 hafta aralığı ile tekrarlanabilir (yavrular)</li>
+                        </ul>
+
+                        <h4>Avantajları</h4>
+                        <ul>
+                            <li>Sahip olduğu belki en geniş spektrum</li>
+                            <li>Nöuroparazitlerde etkili (ensefalitis)</li>
+                            <li>Güvenli (toksisidye düşük)</li>
+                            <li>Çok parazit kombinasyonunda tercih edilir</li>
+                        </ul>
+
+                        <h4>Yan Etkiler</h4>
+                        <ul>
+                            <li>Nadir GI bulgular</li>
+                            <li>Baş ağrısı (insan) - hiyat deneyimlenmiyor</li>
+                            <li>Teratojenik olmadığı bilinir</li>
+                        </ul>
+
+                        <h4>Klinik Kullanım İpuçları</h4>
+                        <ul>
+                            <li>Gıda ile birlikte verilmesi emilimi arttır</li>
+                            <li>Yavrularda birkaç doz gerekebilir (tekrarlı parazit yükü)</li>
+                            <li>Cesarean yoluyla doğan yavrularda intrauterin helminths yoktur (Toxocara transplasenteral bloklanmıştır) - tek doz yeterli</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>LEVAMISOL - Nöromuskuler Blokaj (Eski ama Etkili)</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Özellikleri</h4>
+                        <ul>
+                            <li><strong>Mekanizması:</strong> Parasit sinapslarında asetilkolin agonisti → hiperpolarizasyon → blokaj</li>
+                            <li><strong>Spektrum:</strong> Nematodlar (başlıca), zayıf cestod/trematod etkinliği</li>
+                            <li><strong>Absorplion:</strong> PO yoldan iyi absorbe (non-pO yollar: IM, IV)</li>
+                        </ul>
+
+                        <h4>Doza Göre Kullanım</h4>
+                        <ul>
+                            <li><strong>7.5 mg/kg (IV/IM):</strong> Sığır, koyun</li>
+                            <li><strong>10 mg/kg (PO):</strong> Köpek, kedi</li>
+                            <li><strong>Tekrar:</strong> Haftalık x 2-3 kez (yavrular)</li>
+                        </ul>
+
+                        <h4>Avantajları</h4>
+                        <ul>
+                            <li>Ucuz</li>
+                            <li>İmmuno-uyarıcı özelliği (antitümo aktivitesi)</li>
+                            <li>Hızlı etkinlik</li>
+                        </ul>
+
+                        <h4>Yan Etkiler</h4>
+                        <ul>
+                            <li>Tütün benzeri kokusu GI uyarısı</li>
+                            <li>Nadir: Thrombocytopenia, agranulocytosis</li>
+                            <li>Konvülsyon (overdose)</li>
+                            <li>Gebelikte kontrendike</li>
+                        </ul>
+
+                        <h4>Farmakogenomik Uyarı</h4>
+                        <ul>
+                            <li>P-glikoprotein overekspresimiyle düşük penetrasyon (MDR)</li>
+                            <li>Kollie türü cinsler sensitif değil (bazı kaynaklar)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>6.3 Dirençli Helmintler (Anthelmintic Resistance)</h2>
+                <div class="warning-box">
+                    <strong>GRO GRO ÖNEMLİ KONU:</strong> Anthelmintic direnci gittikçe artmaktadır. Tanki ilaçlar graz hayvanlarında yoğun kullanımından dolayı, dirençli parazit popülasyonları gelişmiştir.
+                </div>
+
+                <h3>Direnç Mekanizmaları</h3>
+                <ul>
+                    <li><strong>Gen Amplifkasyonu:</strong> Efflux pump (P-gp) genlerinin tandem kopyalanması</li>
+                    <li><strong>Point Mutations:</strong> Beta-tubulin (benzemidazol direnç)</li>
+                    <li><strong>Altered Metabolism:</strong> Prodrug aktivasyonunun engellenmesi</li>
+                    <li><strong>Target Site İnsen sitesi:</strong> GABA reseptörü mutasyonları</li>
+                </ul>
+
+                <h3>Dirençli Parazitlerde Yönetim</h3>
+                <ul>
+                    <li><strong>Combination Therapy:</strong> Farklı mekanizmadaki ilaçların birlikte kullanılması</li>
+                    <li><strong>Rotation Behandlungen:</strong> Sezonlar arasında farklı ilaçlar döndürmek</li>
+                    <li><strong>Sürveyans:</strong> FEC takibi ile dirençli popülasyonlar saptanması</li>
+                    <li><strong>Selective Targeting:</strong> Ağır yükü olan hayvanlardan başlamak</li>
+                </ul>
+
+            </div>
+
+            <!-- ZOONOZ HELMINTLER -->
+            <div id="zoonosis" class="content-section">
+                <h1>Zoonoz Helmintler (İnsan Sağlığı Açısından)</h1>
+                <p class="subtitle">Veteriner Hekiminin Bilmesi Gereken Enfeksiyonlar</p>
+
+                <h2>7.1 TOXOCARA CANIS - Visceral Larva Migrans (VLM)</h2>
+                <div class="card important">
+                    <h4>İnsan Enfeksiyonunun Mekanizması</h4>
+                    <ul>
+                        <li>İnsan enfektif Toxocara yumurtası yutarsa</li>
+                        <li>İnsan ara konakla davranır (somatik migrasyondan kaçmayan)</li>
+                        <li>L2 larva dokulara penetrasyon → eosinofili yangısı</li>
+                        <li>Akciğer, karaciğer, beyin, göz tutulabilir</li>
+                    </ul>
+                </div>
+
+                <h3>VLM Klinik Türleri</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tür</th>
+                            <th>Tutulum Yeri</th>
+                            <th>Semptomlar</th>
+                            <th>Risk Grubu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Visceral (VLM)</strong></td>
+                            <td>Karaciğer, akciğek, beyin</td>
+                            <td>Ateş, hepatomegali, astma-benzeri bulgular</td>
+                            <td>Çocuklar (<5 yaş)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ocular (OLM)</strong></td>
+                            <td>Retinade</td>
+                            <td>Granuloma, görme kaybı, strabismus</td>
+                            <td>Eski çocuklar (5-10 yaş)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Covert</strong></td>
+                            <td>Genellikle belirtisiz</td>
+                            <td>Bulgu yok veya hafif (eo nöphilya)</td>
+                            <td>Çocuklar (çoğunluk)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>7.2 ECHINOCOCCUS - Hidatid Kist</h2>
+                <div class="card important">
+                    <h4>İnsan Enfeksiyonunun Mekanizması</h4>
+                    <ul>
+                        <li>İnsan enfektif yumurta yutarsa (köpekle temastır)</li>
+                        <li>L6 hexacanth larva ince bağırsakta penetrasyon</li>
+                        <li>Mesenteral venlere girerek portale ulaşır</li>
+                        <li>Karaciğer → akciğek → diğer organlar (kistler oluştur)</li>
+                    </ul>
+                </div>
+
+                <h3>Hidatid Kist (Echinococcosis)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tür</th>
+                            <th>Parazit Türü</th>
+                            <th>Ana Konak</th>
+                            <th>Ara Konak</th>
+                            <th>İnsan Tutulumu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Kistik Ekinokok.</strong></td>
+                            <td>E. granulosus</td>
+                            <td>Köpek</td>
+                            <td>Koyun, sığır, domuz</td>
+                            <td>Karaciğer, akciğek (%90)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Alveolar Ekinokok.</strong></td>
+                            <td>E. multilocularis</td>
+                            <td>Tilki, kedi</td>
+                            <td>Rodent, insan (tanırı)</td>
+                            <td>Karaciğek (infiltrasyonlar)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Tanı ve Tedavi</h3>
+                <ul>
+                    <li><strong>Tanı:</strong> Imaging (Ultrasound, CT) - karakteristik "wheel in wheel" görünüşü</li>
+                    <li><strong>Seroloji:</strong> Antikor tespiti (ELISA)</li>
+                    <li><strong>Tedavi:</strong> Cerrahi eksizyon (gold standard) + Albendazol (neoadjuvant/adjuvant)</li>
+                </ul>
+
+                <h2>7.3 DİĞER ZOONOZ HELMINTLER</h2>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>ANCYLOSTOMA DUODEINALİ</h4>
+                        <ul>
+                            <li>İnsan hookworm</li>
+                            <li>Transkutan penetrasyon</li>
+                            <li>Kan emici (anemia yapıcı)</li>
+                            <li>Tropis bölgelerde yaygın</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>NECATUR AMERICANUS</h4>
+                        <ul>
+                            <li>Yeni Dünya hookworm</li>
+                            <li>Transkutan penetrasyon</li>
+                            <li>Eosinofil artımı</li>
+                            <li>Protein malabsorpsiyonu</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>STRONGYLOIDES STERCORALIS</h4>
+                        <ul>
+                            <li>Otoinfeksiyon riski (kronik)</li>
+                            <li>Transkutan</li>
+                            <li>Immunsupressed'de ciddi</li>
+                            <li>Larva currens (migrasyonun kaşıntısı)</li>
+                        </ul>
+                    </div>
+                    <div class="grid-item">
+                        <h4>TRICHINELLA SPIRALIS</h4>
+                        <ul>
+                            <li>Domuz eti yeme riski</li>
+                            <li>Muskal kisti</li>
+                            <li>Myositis, enfal, carditis</li>
+                            <li>Fatalolabilir</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>7.4 Kontrol ve Prevensyon Mesajı</h2>
+                <div class="info-box">
+                    <strong>Veteriner Hekimin Rolü:</strong> Zoonoz helmintlerin kontrol edilmesi, kamuoyu bilinçlendirilmesi, hijyen eğitimi verilmesi ve hayvanlarda düzenli vermifujasyon yapılması.
+                </div>
+
+                <h3>Pratik Advices</h3>
+                <ul>
+                    <li><strong>Köpeklerin Vermifujasyonu:</strong> Düzenli anthelmintic tedavisi</li>
+                    <li><strong>Çiftlik Hijyeni:</strong> Dışkı yönetimi, su kaynaklarının kontrolü</li>
+                    <li><strong>Gıda Güvenliği:</strong> Et ve su ürünlerinin uygun pişirilmesi</li>
+                    <li><strong>Kişisel Hijyen:</strong> Elde yıkama, tırnak kesilmesi, oyun alanları temizliği</li>
+                    <li><strong>Üretim Hayvanları:</strong> Bilyr kanal kontrol, sağlık sertifikası</li>
+                </ul>
+
+            </div>
+
+            <!-- SINAV İPUÇLARI -->
+            <div id="exam-tips" class="content-section">
+                <h1>Sınav Başarısı İçin Temel İpuçları</h1>
+                <p class="subtitle">Helmintoloji Sınavında Başarılı Olmak İçin Stratejiler</p>
+
+                <h2>8.1 Yaygın Hatalar ve Düzeltmeleri</h2>
+                <div class="card important">
+                    <h4>❌ HATA 1: Schistosoma erişkinleri safra kanallarında</h4>
+                    <p><span class="highlight">✅ DOĞRU:</span> Mesenteyal venler, portal ven sistemi, bazen akciğun damarları</p>
+                    <p><strong>Fasciola</strong> safra kanallarında!</p>
+                </div>
+
+                <div class="card important">
+                    <h4>❌ HATA 2: Dipylidium nematod</h4>
+                    <p><span class="highlight">✅ DOĞRU:</span> CESTODA (tape worm) - yuvarlak değil, segmentli</p>
+                </div>
+
+                <div class="card important">
+                    <h4>❌ HATA 3: Toxocara doğumdan hemen Itibaren çıkmıyor</h4>
+                    <p><span class="highlight">✅ DOĞRU:</span> Transplasenteral bulaş sonucu fetüste L4 vardır → doğumdan sonra emzirme sırasında colostrum yoluyla + intrauterin parazitenin aktivatesi 2-3 hafta sonra dışkıda görülür</p>
+                </div>
+
+                <div class="card important">
+                    <h4>❌ HATA 4: Ostertagia ishal yapamaz</h4>
+                    <p><span class="highlight">✅ DOĞRU:</span> pH ↑ → pepsinojenci pepsin'e dönüşmez → protein sindiriminde azalma → hipoalbuminemia → koloidal osmotik basınç ↓ → ödöm + peristaltizm ↑ = İSHAL</p>
+                </div>
+
+                <div class="card important">
+                    <h4>❌ HATA 5: Monezia ara konağı bit</h4>
+                    <p><span class="highlight">✅ DOĞRU:</span> Oribatid Akarlar (milebig - taze otlarda)</p>
+                    <p><strong>Dipylidium</strong> ara konağı = Bit/Pireler</p>
+                </div>
+
+                <h2>8.2 Soru Tipleri ve Strateji</h2>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Konak-Arakonak Eşleştirme Soruları</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Strateji:</h4>
+                        <ul>
+                            <li>Her parazit için ara konağını hazırda bulundur</li>
+                            <li>Direkt yaşam döngüsü (ara konak yok) vs İndirekt (ara konak var) ayırımını yapın</li>
+                            <li>Vektör parazitleri ve vektörleri kullanıştır (Dipylidium-bit, Dirofilaria-sivrisinek)</li>
+                        </ul>
+
+                        <h4>Hızlı Referans Tablosu</h4>
+                        <table style="width: 100%; font-size: 12px;">
+                            <thead>
+                                <tr>
+                                    <th>PARASITE</th>
+                                    <th>ARA KONAK</th>
+                                    <th>YAŞAM DÖNGÜSÜ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ostertagia</td>
+                                    <td>YOK</td>
+                                    <td>Direkt</td>
+                                </tr>
+                                <tr>
+                                    <td>Toxocara</td>
+                                    <td>Paratenik (rodent)</td>
+                                    <td>İndirekt (devam eden)</td>
+                                </tr>
+                                <tr>
+                                    <td>Dipylidium</td>
+                                    <td>Bit/Pireler</td>
+                                    <td>İndirekt</td>
+                                </tr>
+                                <tr>
+                                    <td>Monezia</td>
+                                    <td>Oribatid Akarlar</td>
+                                    <td>İndirekt</td>
+                                </tr>
+                                <tr>
+                                    <td>Dirofilaria</td>
+                                    <td>Sivrisinekler</td>
+                                    <td>İndirekt</td>
+                                </tr>
+                                <tr>
+                                    <td>Fasciola</td>
+                                    <td>Su Salyangozları (Limnaea)</td>
+                                    <td>İndirekt</td>
+                                </tr>
+                                <tr>
+                                    <td>Schistosoma</td>
+                                    <td>Su Salyangozları</td>
+                                    <td>İndirekt</td>
+                                </tr>
+                                <tr>
+                                    <td>Trichuris</td>
+                                    <td>YOK</td>
+                                    <td>Direkt</td>
+                                </tr>
+                                <tr>
+                                    <td>Uncinaria</td>
+                                    <td>YOK</td>
+                                    <td>Direkt (Transkutan)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Patofiziyoloji & Klinik Bulgu Soruları</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Strateji:</h4>
+                        <p>Anemi yapan parazitler ≠ protein kaybı yapan parazitler ayırımını yapın</p>
+
+                        <table style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>BULGULAR</th>
+                                    <th>PARAZITLER</th>
+                                    <th>MEKANIZMALANLAR</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hipoproteinemia</strong></td>
+                                    <td>Ostertagia, Fasciola</td>
+                                    <td>Mukosal penetrasyon → protein kaybı</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Anemia (Direkt)</strong></td>
+                                    <td>Uncinaria, Ancylostoma</td>
+                                    <td>Kan emici parazitler</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>İshal + Anemia</strong></td>
+                                    <td>Toxocara, Dictyocaulus</td>
+                                    <td>Mukosal hasar + kanama + GI uyarı</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ödöm (Çene Alt)</strong></td>
+                                    <td>Ostertagia (kronik)</td>
+                                    <td>Albümin ↓ → koloidal osmotik basınç ↓</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dışkı Rengi Açık</strong></td>
+                                    <td>Ostertagia</td>
+                                    <td>Bilirubin emiliminde azalma</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Tedavi İlaçları Seçimi Soruları</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Hızlı Kurallar:</h4>
+                        <ul>
+                            <li><strong>Geniş spektrum (Nematod + Cestod + Trematod):</strong> Praziquantel</li>
+                            <li><strong>En Etkili & Hızlı Nematod:</strong> İvermectin (veya Doramectin)</li>
+                            <li><strong>Güvenli & Uzun süreli + Artropod:</strong> İvermectin</li>
+                            <li><strong>Fasciola (Tüm dönemler):</strong> Trichlorfendazol</li>
+                            <li><strong>Fasciola (Akut, erken dönem):</strong> İvermectin</li>
+                            <li><strong>Dirofilaria Yetişkin:</strong> Melarsomine (risk!</li>
+                            <li><strong>Üriner Schistosoma (insan):</strong> Praziquantel</li>
+                        </ul>
+
+                        <h4>Parazit × İlaç Eşleştirme Tablosu</h4>
+                        <table style="width: 100%; font-size: 11px;">
+                            <thead>
+                                <tr>
+                                    <th>PARASITE</th>
+                                    <th>1. Seçim</th>
+                                    <th>2. Seçim</th>
+                                    <th>3. Seçim</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ostertagia</td>
+                                    <td>İvermectin</td>
+                                    <td>Levamisol</td>
+                                    <td>Fenbendazol</td>
+                                </tr>
+                                <tr>
+                                    <td>Toxocara</td>
+                                    <td>Praziquantel</td>
+                                    <td>Fenbendazol</td>
+                                    <td>Levamisol</td>
+                                </tr>
+                                <tr>
+                                    <td>Dipylidium</td>
+                                    <td>Praziquantel</td>
+                                    <td>Niclosamide</td>
+                                    <td>Epsiprantel</td>
+                                </tr>
+                                <tr>
+                                    <td>Monezia</td>
+                                    <td>Praziquantel</td>
+                                    <td>Albendazol</td>
+                                    <td>Niclosamide</td>
+                                </tr>
+                                <tr>
+                                    <td>Dirofilaria</td>
+                                    <td>Melarsomine</td>
+                                    <td>İvermectin (microf.)</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td>Fasciola</td>
+                                    <td>Trichlorfendazol</td>
+                                    <td>İvermectin (erken)</td>
+                                    <td>Rafoksanid</td>
+                                </tr>
+                                <tr>
+                                    <td>Uncinaria</td>
+                                    <td>İvermectin</td>
+                                    <td>Levamisol</td>
+                                    <td>Fenbendazol</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <h2>8.3 Sınav Zamanı Teknik Tavsiyeler</h2>
+                <div class="card success">
+                    <h4>✅ Yapılması Gerekenler</h4>
+                    <ul>
+                        <li><strong>Soruyu İki Kez Oku:</strong> İlk okuyuş detayları kaçırabilir</li>
+                        <li><strong>Bilinen Yönde Başla:</strong> Zor olduğunu düşün soruyu sonraya bırak</li>
+                        <li><strong>Negatif Seçenekler İlk Kontrol:</strong> "Hangisi YANLIŞ?" sorularında hatalı yanıtları elemek öğle</li>
+                        <li><strong>Sebep-Sonuç İlişkisini Düşün:</strong> Neden anemia? Neden ishal? → Mekanizmayı çıkar</li>
+                        <li><strong>Kısaltmalar Ayırım Yap:</strong> FEC, PCR, ELISA gibi kısaltmaların tanımını bilin</li>
+                    </ul>
+                </div>
+
+                <div class="card important">
+                    <h4>❌ Yapılmaması Gerekenler</h4>
+                    <ul>
+                        <li>Sabit cevapları ezberlemek (öykülerini öğren → cevap otomatik çıkar)</li>
+                        <li>Soruyu yarıda kesip seçenek seçmek</li>
+                        <li>Belirsiz hatırladıklarına güvenmek</li>
+                        <li>Sınav sırasında not almak (zaman kaybı)</li>
+                        <li>Çok bilgili görünmeye çalışmak (net veriler yeterli)</li>
+                    </ul>
+                </div>
+
+                <h2>8.4 Son 1 Haftada Ne Yapmalısın?</h2>
+                <ol>
+                    <li><strong>Günde 2 tur:</strong> Sabah 1 saat (teori), akşam 1 saat (sorular)</li>
+                    <li><strong>Her paraziti "hikaye" olarak öğren:</strong> "Toxocara'nın yavruda bu sebeple anemia yaptığını, şu tedavi edildiğini" gibi</li>
+                    <li><strong>Konak-arakonak listesi haftada 3 kez yinele</strong></li>
+                    <li><strong>Tedavi ilaçlarını parazit başına tut</strong></li>
+                    <li><strong>Sınavdan 2 gün öncesi DİNLEN (konsantrasyon önemli)</strong></li>
+                    <li><strong>Sınavdan 1 gün öncesi: Genel kontrol + uyku (8 saat minimum)</strong></li>
+                </ol>
+
+                <h2>8.5 Mentalkontrol ve Motivasyon</h2>
+                <div class="quote">
+                    "Helmintoloji sonunda bir 'sistem' birliğinin. Parazitin yaşam döngüsünü öğrendin mi? Ara konağını, ortamını, klinik bulgularını, tedavi ilaçlarını - hepsi çıkıp açılır. Sistem olduğu için 'random' soru olmuş! Korkma, mantığa güven."
+                </div>
+
+                <div class="info-box">
+                    <strong>Psikolojik Tavsiye:</strong> Sınav sırasında rahat kalın. İlk heyecanı geçtikten sonra tüm detayları hatırlarsın. Her soruya "Bunu biliyorum!" diye başla → cevap genellikle gelir.
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Tüm sections gizle
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Seçili section göster
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+
+            // Sidebar items güncelle
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            sidebarItems.forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Sayfanın üstüne scroll yap
+            window.scrollTo(0, 0);
+        }
+
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.accordion-icon');
+            
+            // Aynı grup içindeki diğer accordion'ları kapat (optional)
+            // const allHeaders = header.parentElement.parentElement.querySelectorAll('.accordion-header');
+            
+            header.classList.toggle('open');
+            content.classList.toggle('open');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function printPage() {
+            window.print();
+        }
+
+        // İlk section otomatik aç
+        window.addEventListener('load', () => {
+            document.getElementById('intro').classList.add('active');
+        });
+    </script>
+</body>
+</html>
